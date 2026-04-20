@@ -1,0 +1,22 @@
+*************************************************
+******************* ORCA 6.1.1 ******************
+*************************************************
+$Calculation_Status
+   &GeometryIndex 0
+   &version [&Type "String"] "6.1.1"
+   &progName [&Type "String"] "orca"
+   &Status [&Type "String"] "Running"
+$End
+$Geometry
+   &GeometryIndex 1
+   &NAtoms [&Type "Integer"] 6
+   &NCorelessECP [&Type "Integer"] 0
+   &NGhostAtoms [&Type "Integer"] 0
+   &CartesianCoordinates [&Type "Coordinates", &Dim(6,4), &Units "Bohr"] 
+              B     -4.328435624350   -0.081296868658   -2.617973220068
+              B     -0.048121913795    2.641992187251    1.321436560442
+              B      3.816151769815    0.732243441181    2.629392192589
+              B      0.383667941127   -2.065955719280   -3.666640209682
+              B     -1.998238592696   -3.580514164786    4.273861769795
+              B      2.174976419898    2.353531143189   -1.940077093075
+$End

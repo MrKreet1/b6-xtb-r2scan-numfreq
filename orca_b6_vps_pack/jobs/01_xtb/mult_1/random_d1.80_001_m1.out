@@ -1,0 +1,1255 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
+            ##       ##  #######   ##           ,######,      #####,      #          
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.1.1  -  RELEASE   -
+                                (GIT: $487d211c$)
+                          ($2025-11-21 10:33:24 +0100$)
+                                                                         
+                                  - NO-DMRG VERSION -                    
+                                                                         
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
+                                                                 
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson          : NEB                                           
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm           : Molecular dynamics                            
+  Ronald Cardenas        : ETS/NOCV                                      
+  Martina Colucci        : COVALED                                       
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo          : DFT-NL                                        
+  H. Jonsson             : NEB                                           
+  Holger Kruse           : gCP                                           
+  Marcel Mueller         : wB97X-3c, vDZP basis set                      
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Gianluca Regni         : ADLD/ADEX                                     
+  Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.0.0
+ For citations please refer to: https://libxc.gitlab.io
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Zen SINGLE_THREADED
+        Core in use  :  Zen
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+  ***********************************
+  * Starting time: Sun Apr 19 21:40:45 2026
+  * Host name:     vmi3233575
+  * Process ID:    967002
+  * Working dir.:  /root/orca_b6_vps_pack/jobs/01_xtb/mult_1
+  ***********************************
+
+NOTE: MaxCore=2000 MB was set to SCF,MP2,MDCI,CIPSI,MRCI,RASCI and CIS
+      => If you want to overwrite this, your respective input block should be placed after the MaxCore statement
+
+
+***************************************
+The coordinates will be read from file: ../../../starts/random_d1.80_001.xyz
+***************************************
+
+
+Your calculation utilizes the semiempirical GFN2-xTB method
+Please cite in your paper:
+Bannwarth, C.; Ehlert S.; Grimme, S. J. Chem. Theory Comput. 2019, 15, 1652.
+   
+
+================================================================================
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+WARNING: Geometry Optimization
+  ===> : Switching off AutoStart
+         For restart on a previous wavefunction, please use MOREAD
+
+WARNING: Found dipole moment calculation with XTB calculation
+  ===> : Switching off dipole moment calculation
+
+Environment variable XTBEXE for xtb has been set!
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = random_d1.80_001_m1.inp
+|  1> ! GFN2-xTB TightSCF TightOpt
+|  2> 
+|  3> %pal
+|  4>   nprocs 1
+|  5> end
+|  6> 
+|  7> %maxcore 2000
+|  8> 
+|  9> * xyzfile 0 1 ../../../starts/random_d1.80_001.xyz
+| 10> 
+| 11>                          ****END OF INPUT****
+================================================================================
+
+                       *****************************
+                       * Geometry Optimization Run *
+                       *****************************
+
+Geometry optimization settings:
+Update method            Update   .... BFGS
+Choice of coordinates    CoordSys .... (2022) Redundant Internals
+Initial Hessian          InHess   .... Almloef's Model
+Max. no of cycles        MaxIter  .... 50
+
+Convergence Tolerances:
+Energy Change            TolE     ....  1.0000e-06 Eh
+Max. Gradient            TolMAXG  ....  1.0000e-04 Eh/bohr
+RMS Gradient             TolRMSG  ....  3.0000e-05 Eh/bohr
+Max. Displacement        TolMAXD  ....  1.0000e-03 bohr
+RMS Displacement         TolRMSD  ....  6.0000e-04 bohr
+Strict Convergence                .... False
+
+------------------------------------------------------------------------------
+                        ORCA OPTIMIZATION COORDINATE SETUP
+------------------------------------------------------------------------------
+
+The optimization will be done in redundant internal coordinates (2022)
+Making redundant internal coordinates   ...  (2022 redundants) done
+Evaluating the initial hessian          ...  (Almloef) done
+Evaluating the coordinates              ...  done
+Calculating the B-matrix                .... done
+Calculating the G-matrix                .... done
+The number of degrees of freedom        ....   78
+
+    -----------------------------------------------------------------
+                    Redundant Internal Coordinates
+
+
+    -----------------------------------------------------------------
+         Definition                    Initial Value    Approx d2E/dq
+    -----------------------------------------------------------------
+      1. B(B   1,B   0)                  3.3990         0.010000   
+      2. B(B   2,B   1)                  2.3837         0.021778   
+      3. B(B   3,B   0)                  2.7620         0.010000   
+      4. B(B   4,B   1)                  3.7879         0.010000   
+      5. B(B   4,B   3)                  4.4595         0.010000   
+      6. B(B   4,B   0)                  4.2720         0.010000   
+      7. B(B   4,B   2)                  3.9285         0.010000   
+      8. B(B   5,B   2)                  2.7088         0.010000   
+      9. B(B   5,B   3)                  2.6838         0.010000   
+     10. B(B   5,B   1)                  2.0943         0.063056   
+     11. A(B   3,B   0,B   4)           75.2925         0.101009   
+     12. A(B   1,B   0,B   4)           57.8482         0.096071   
+     13. A(B   1,B   0,B   3)           71.5077         0.113819   
+     14. A(B   0,B   1,B   2)          124.7510         0.122993   
+     15. A(B   0,B   1,B   5)           80.6762         0.132241   
+     16. A(B   0,B   1,B   4)           72.7139         0.099576   
+     17. A(B   2,B   1,B   5)           74.1277         0.189582   
+     18. A(B   2,B   1,B   4)           75.2502         0.113600   
+     19. A(B   4,B   1,B   5)          115.4409         0.120292   
+     20. A(B   4,B   2,B   5)           97.5062         0.105703   
+     21. A(B   1,B   2,B   4)           68.8212         0.110887   
+     22. A(B   1,B   2,B   5)           48.0457         0.149344   
+     23. A(B   4,B   3,B   5)           86.3116         0.099966   
+     24. A(B   0,B   3,B   4)           67.9051         0.099276   
+     25. A(B   0,B   3,B   5)           85.3610         0.133981   
+     26. A(B   1,B   4,B   2)           35.9287         0.095809   
+     27. A(B   0,B   4,B   3)           36.8024         0.091928   
+     28. A(B   2,B   4,B   3)           57.6900         0.092896   
+     29. A(B   1,B   4,B   3)           51.5478         0.093379   
+     30. A(B   0,B   4,B   2)           77.5934         0.093553   
+     31. A(B   0,B   4,B   1)           49.4379         0.094117   
+     32. A(B   1,B   5,B   2)           57.8266         0.165760   
+     33. A(B   2,B   5,B   3)           98.1137         0.136017   
+     34. A(B   1,B   5,B   3)           98.3759         0.167369   
+     35. D(B   2,B   1,B   0,B   4)     57.2877         0.010000   
+     36. D(B   5,B   1,B   0,B   4)    120.4654         0.010000   
+     37. D(B   5,B   1,B   0,B   3)     36.5490         0.010000   
+     38. D(B   2,B   1,B   0,B   3)    -26.6287         0.010000   
+     39. D(B   4,B   1,B   0,B   3)    -83.9164         0.010000   
+     40. D(B   5,B   2,B   1,B   4)    122.4582         0.010000   
+     41. D(B   4,B   2,B   1,B   0)    -56.1777         0.010000   
+     42. D(B   5,B   2,B   1,B   0)     66.2805         0.010000   
+     43. D(B   4,B   2,B   1,B   5)   -122.4582         0.010000   
+     44. D(B   4,B   3,B   0,B   1)     60.5042         0.010000   
+     45. D(B   5,B   3,B   0,B   1)    -27.3916         0.010000   
+     46. D(B   5,B   3,B   0,B   4)    -87.8958         0.010000   
+     47. D(B   2,B   4,B   0,B   1)    -25.4361         0.010000   
+     48. D(B   1,B   4,B   3,B   0)    -71.0508         0.010000   
+     49. D(B   2,B   4,B   0,B   3)     51.7178         0.010000   
+     50. D(B   1,B   4,B   0,B   3)     77.1539         0.010000   
+     51. D(B   0,B   4,B   2,B   5)     -5.4813         0.010000   
+     52. D(B   0,B   4,B   2,B   1)     33.7851         0.010000   
+     53. D(B   3,B   4,B   1,B   0)     48.2286         0.010000   
+     54. D(B   0,B   4,B   1,B   2)   -134.3668         0.010000   
+     55. D(B   0,B   4,B   1,B   5)    -70.3703         0.010000   
+     56. D(B   1,B   4,B   2,B   5)    -39.2664         0.010000   
+     57. D(B   2,B   4,B   1,B   0)    134.3668         0.010000   
+     58. D(B   2,B   4,B   1,B   5)     63.9965         0.010000   
+     59. D(B   3,B   4,B   2,B   1)     67.5915         0.010000   
+     60. D(B   3,B   4,B   2,B   5)     28.3250         0.010000   
+     61. D(B   3,B   4,B   0,B   1)    -77.1539         0.010000   
+     62. D(B   1,B   4,B   3,B   5)     15.4348         0.010000   
+     63. D(B   2,B   4,B   3,B   0)   -114.8947         0.010000   
+     64. D(B   2,B   4,B   3,B   5)    -28.4092         0.010000   
+     65. D(B   0,B   4,B   3,B   5)     86.4856         0.010000   
+     66. D(B   3,B   4,B   1,B   5)    -22.1417         0.010000   
+     67. D(B   2,B   5,B   3,B   4)     36.0901         0.010000   
+     68. D(B   1,B   5,B   3,B   4)    -22.3980         0.010000   
+     69. D(B   1,B   5,B   3,B   0)     45.7055         0.010000   
+     70. D(B   3,B   5,B   2,B   4)    -42.3046         0.010000   
+     71. D(B   3,B   5,B   2,B   1)    -94.8271         0.010000   
+     72. D(B   1,B   5,B   2,B   4)     52.5225         0.010000   
+     73. D(B   2,B   5,B   1,B   4)    -64.6355         0.010000   
+     74. D(B   2,B   5,B   1,B   0)   -130.3325         0.010000   
+     75. D(B   3,B   5,B   1,B   4)     29.7184         0.010000   
+     76. D(B   2,B   5,B   3,B   0)    104.1936         0.010000   
+     77. D(B   3,B   5,B   1,B   2)     94.3539         0.010000   
+     78. D(B   3,B   5,B   1,B   0)    -35.9787         0.010000   
+    -----------------------------------------------------------------
+
+Number of atoms                         .... 6
+Number of degrees of freedom            .... 78
+
+
+         *************************************************************
+         *                GEOMETRY OPTIMIZATION CYCLE   1            *
+         *************************************************************
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  B    -2.290509   -0.043020   -1.385372
+  B    -0.025465    1.398082    0.699274
+  B     2.019421    0.387487    1.391414
+  B     0.203028   -1.093257   -1.940302
+  B    -1.057422   -1.894726    2.261630
+  B     1.150948    1.245435   -1.026645
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB    ZA    FRAG    MASS        X           Y           Z
+   0 B   5.0000    0    10.810   -4.328436   -0.081297   -2.617973
+   1 B   5.0000    0    10.810   -0.048122    2.641992    1.321437
+   2 B   5.0000    0    10.810    3.816152    0.732243    2.629392
+   3 B   5.0000    0    10.810    0.383668   -2.065956   -3.666640
+   4 B   5.0000    0    10.810   -1.998239   -3.580514    4.273862
+   5 B   5.0000    0    10.810    2.174976    2.353531   -1.940077
+
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.6.1 (unknown) compiled by 'builduser@buildhost' on 2023-08-07
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/04/19 at 21:40:45.788     
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /usr/bin/xtb random_d1.80_001_m1_XTB.xyz --grad -c 0 -u 0 -P 1 --namespace random_d1.80_001_m1 --input random_d1.80_001_m1_XTB.input.tmp --acc 0.200000
+          calculation namespace      : random_d1.80_001_m1
+          coordinate file            : random_d1.80_001_m1_XTB.xyz
+          omp threads                :                     1
+
+   ID    Z sym.   atoms
+    1    5 B      1-6
+
+molecular fragmentation (1/2 indicates fragments):
+122222
+# atoms in fragment 1/2:     1     5
+ fragment masses (1/2) :       10.81       54.06
+CMA distance (Bohr)    :   6.071
+constraining FC (au)   :  0.0500
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  24          :
+          :  # atomic orbitals                  24          :
+          :  # shells                           12          :
+          :  # electrons                        18          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                      false          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    0.2000000          :
+          :  -> integral cutoff          0.3198970E+02      :
+          :  -> integral neglect         0.2000000E-08      :
+          :  -> SCF convergence          0.2000000E-06 Eh   :
+          :  -> wf. convergence          0.2000000E-04 e    :
+          :  Broyden damping             0.4000000          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1     -5.6233537 -0.562335E+01  0.186E+01    0.13       0.0  T
+   2      3.5857003  0.920905E+01  0.270E+01    0.01       1.0  T
+   3      3.0649213 -0.520779E+00  0.257E+01    0.14       1.0  T
+   4      3.1175347  0.526134E-01  0.227E+01    0.27       1.0  T
+   5      0.5892793 -0.252826E+01  0.201E+01    0.01       1.0  T
+   6      0.5035238 -0.857555E-01  0.219E+01    0.09       1.0  T
+   7     -3.2702548 -0.377378E+01  0.152E+01    0.06       1.0  T
+   8     -0.6956225  0.257463E+01  0.171E+01    0.04       1.0  T
+   9     -0.8697212 -0.174099E+00  0.189E+01    0.22       1.0  T
+  10     -4.9186894 -0.404897E+01  0.116E+01    0.38       1.0  T
+  11     -5.0974328 -0.178743E+00  0.104E+01    0.24       1.0  T
+  12     -4.8659310  0.231502E+00  0.107E+01    0.43       1.0  T
+  13     -4.8698812 -0.395026E-02  0.107E+01    0.43       1.0  T
+  14      0.8728346  0.574272E+01  0.223E+01    0.38       1.0  T
+  15     -5.5332500 -0.640608E+01  0.893E+00    0.02       1.0  T
+  16     -5.6365682 -0.103318E+00  0.771E+00    0.01       1.0  T
+  17     -5.3256878  0.310880E+00  0.870E+00    0.01       1.0  T
+  18     -5.6604260 -0.334738E+00  0.759E+00    0.01       1.0  T
+  19     -5.6530107  0.741520E-02  0.766E+00    0.01       1.0  T
+  20     -5.6707617 -0.177510E-01  0.808E+00    0.01       1.0  T
+  21     -6.0210413 -0.350280E+00  0.750E+00    0.07       1.0  T
+  22     -6.0394459 -0.184046E-01  0.599E+00    0.06       1.0  T
+  23     -5.9821267  0.573192E-01  0.648E+00    0.10       1.0  T
+  24     -5.8976744  0.844523E-01  0.689E+00    0.12       1.0  T
+  25     -5.8947590  0.291548E-02  0.692E+00    0.12       1.0  T
+  26     -5.7349945  0.159764E+00  0.857E+00    0.14       1.0  T
+  27     -5.7192291  0.157654E-01  0.896E+00    0.14       1.0  T
+  28     -5.6990415  0.201876E-01  0.913E+00    0.14       1.0  T
+  29     -5.7281313 -0.290898E-01  0.930E+00    0.14       1.0  T
+  30     -5.7308157 -0.268432E-02  0.910E+00    0.14       1.0  T
+  31      1.0654042  0.679622E+01  0.225E+01    0.43       1.0  T
+  32      1.1287273  0.633231E-01  0.228E+01    0.41       1.0  T
+  33      1.2122294  0.835021E-01  0.237E+01    0.40       1.0  T
+  34      1.2120545 -0.174902E-03  0.237E+01    0.40       1.0  T
+  35      1.2154374  0.338291E-02  0.236E+01    0.40       1.0  T
+  36      1.2145837 -0.853700E-03  0.236E+01    0.40       1.0  T
+  37      1.1964492 -0.181346E-01  0.242E+01    0.40       1.0  T
+  38      1.1891165 -0.733262E-02  0.241E+01    0.40       1.0  T
+  39      1.2035227  0.144062E-01  0.239E+01    0.41       1.0  T
+  40      1.2088366  0.531389E-02  0.238E+01    0.40       1.0  T
+  41      1.1943693 -0.144673E-01  0.235E+01    0.40       1.0  T
+  42      1.1367984 -0.575709E-01  0.228E+01    0.39       1.0  T
+  43      0.9983785 -0.138420E+00  0.224E+01    0.39       1.0  T
+  44      0.9473597 -0.510188E-01  0.223E+01    0.39       1.0  T
+  45      0.8138051 -0.133555E+00  0.220E+01    0.37       1.0  T
+  46      0.9081635  0.943585E-01  0.222E+01    0.38       1.0  T
+  47      1.0868770  0.178713E+00  0.226E+01    0.39       1.0  T
+  48      1.0896591  0.278208E-02  0.226E+01    0.39       1.0  T
+  49      1.0848179 -0.484119E-02  0.226E+01    0.39       1.0  T
+  50      1.1181341  0.333162E-01  0.227E+01    0.39       1.0  T
+  51      1.1877816  0.696475E-01  0.232E+01    0.39       1.0  T
+  52      1.1629548 -0.248268E-01  0.229E+01    0.39       1.0  T
+  53      1.1545760 -0.837873E-02  0.229E+01    0.39       1.0  T
+  54      1.1684714  0.138954E-01  0.230E+01    0.39       1.0  T
+  55     -3.5311315 -0.469960E+01  0.109E+01    0.10       1.0  T
+  56     -5.4486028 -0.191747E+01  0.739E+00    0.09       1.0  T
+  57      1.2130801  0.666168E+01  0.242E+01    0.40       1.0  T
+  58     -5.5184161 -0.673150E+01  0.690E+00    0.01       1.0  T
+  59     -5.6921662 -0.173750E+00  0.665E+00    0.16       1.0  T
+  60     -2.9131654  0.277900E+01  0.120E+01    0.34       1.0  T
+  61     -4.9807742 -0.206761E+01  0.735E+00    0.03       1.0  T
+  62     -5.7635956 -0.782821E+00  0.549E+00    0.17       1.0  T
+  63     -5.6794350  0.841605E-01  0.560E+00    0.16       1.0  T
+  64     -5.6798918 -0.456762E-03  0.558E+00    0.16       1.0  T
+  65     -2.8764937  0.280340E+01  0.120E+01    0.39       1.0  T
+  66     -2.8775115 -0.101785E-02  0.120E+01    0.39       1.0  T
+  67     -2.8532922  0.242194E-01  0.124E+01    0.39       1.0  T
+  68     -2.8538090 -0.516813E-03  0.123E+01    0.40       1.0  T
+  69     -2.8664633 -0.126543E-01  0.122E+01    0.38       1.0  T
+  70     -2.8690295 -0.256629E-02  0.124E+01    0.37       1.0  T
+  71     -2.8798584 -0.108289E-01  0.123E+01    0.35       1.0  T
+  72     -2.8763696  0.348885E-02  0.124E+01    0.35       1.0  T
+  73     -2.8729134  0.345617E-02  0.126E+01    0.35       1.0  T
+  74     -2.8735439 -0.630478E-03  0.125E+01    0.35       1.0  T
+  75     -2.8750164 -0.147255E-02  0.125E+01    0.35       1.0  T
+  76     -2.8798937 -0.487731E-02  0.124E+01    0.35       1.0  T
+  77     -2.8819134 -0.201967E-02  0.123E+01    0.35       1.0  T
+  78     -2.8846131 -0.269970E-02  0.123E+01    0.35       1.0  T
+  79     -2.8740064  0.106067E-01  0.125E+01    0.36       1.0  T
+  80     -2.8725935  0.141287E-02  0.126E+01    0.36       1.0  T
+  81     -2.8721630  0.430549E-03  0.125E+01    0.36       1.0  T
+  82     -2.8677317  0.443132E-02  0.125E+01    0.37       1.0  T
+  83     -2.8648742  0.285745E-02  0.125E+01    0.37       1.0  T
+  84     -2.8636256  0.124857E-02  0.126E+01    0.37       1.0  T
+  85     -2.8645419 -0.916218E-03  0.127E+01    0.37       1.0  T
+  86     -2.8701837 -0.564184E-02  0.127E+01    0.37       1.0  T
+  87     -2.8750796 -0.489592E-02  0.127E+01    0.37       1.0  T
+  88     -2.8764967 -0.141712E-02  0.127E+01    0.36       1.0  T
+  89     -2.8763199  0.176803E-03  0.127E+01    0.36       1.0  T
+  90     -2.8776928 -0.137291E-02  0.126E+01    0.36       1.0  T
+  91     -2.8797532 -0.206041E-02  0.126E+01    0.36       1.0  T
+  92     -2.8879244 -0.817117E-02  0.123E+01    0.36       1.0  T
+  93     -2.9074857 -0.195613E-01  0.117E+01    0.35       1.0  T
+  94      1.1439370  0.405142E+01  0.220E+01    0.41       1.0  T
+  95      1.1085238 -0.354132E-01  0.227E+01    0.39       1.0  T
+  96     -2.9065239 -0.401505E+01  0.119E+01    0.35       1.0  T
+  97     -5.7828461 -0.287632E+01  0.644E+00    0.15       1.0  T
+  98     -3.1959299  0.258692E+01  0.109E+01    0.15       1.0  T
+  99      1.1871620  0.438309E+01  0.221E+01    0.41       1.0  T
+ 100      0.7308209 -0.456341E+00  0.212E+01    0.37       1.0  T
+ 101     -2.8904722 -0.362129E+01  0.121E+01    0.36       1.0  T
+ 102      1.1880809  0.407855E+01  0.219E+01    0.42       1.0  T
+ 103     -2.8892850 -0.407737E+01  0.117E+01    0.38       1.0  T
+ 104      1.1980145  0.408730E+01  0.219E+01    0.42       1.0  T
+ 105     -2.9216617 -0.411968E+01  0.114E+01    0.37       1.0  T
+ 106      1.2061072  0.412777E+01  0.219E+01    0.42       1.0  T
+ 107     -5.6772238 -0.688333E+01  0.719E+00    0.15       1.0  T
+ 108     -2.8770778  0.280015E+01  0.120E+01    0.36       1.0  T
+ 109      1.1352832  0.401236E+01  0.217E+01    0.41       1.0  T
+ 110     -4.2496472 -0.538493E+01  0.877E+00    0.04       1.0  T
+ 111     -5.6975001 -0.144785E+01  0.668E+00    0.16       1.0  T
+ 112     -2.9395873  0.275791E+01  0.112E+01    0.33       1.0  T
+ 113      1.2053163  0.414490E+01  0.218E+01    0.42       1.0  T
+ 114     -5.6947431 -0.690006E+01  0.751E+00    0.16       1.0  T
+ 115     -2.9549558  0.273979E+01  0.112E+01    0.32       1.0  T
+ 116      1.1592289  0.411418E+01  0.216E+01    0.41       1.0  T
+ 117     -5.4657087 -0.662494E+01  0.748E+00    0.09       1.0  T
+ 118     -2.8972982  0.256841E+01  0.117E+01    0.35       1.0  T
+ 119      1.0559201  0.395322E+01  0.212E+01    0.41       1.0  T
+ 120     -2.9504142 -0.400633E+01  0.112E+01    0.34       1.0  T
+ 121      1.1319756  0.408239E+01  0.213E+01    0.42       1.0  T
+ 122     -3.3696474 -0.450162E+01  0.104E+01    0.12       1.0  T
+ 123     -6.0532304 -0.268358E+01  0.418E+00    0.04       1.0  T
+ 124      0.8722474  0.692548E+01  0.210E+01    0.39       1.0  T
+ 125     -2.8990307 -0.377128E+01  0.116E+01    0.35       1.0  T
+ 126     -3.2227871 -0.323756E+00  0.128E+01    0.04       1.0  T
+ 127     -2.9126514  0.310136E+00  0.114E+01    0.38       1.0  T
+ 128      1.1512993  0.406395E+01  0.212E+01    0.41       1.0  T
+ 129     -5.7033240 -0.685462E+01  0.840E+00    0.16       1.0  T
+ 130     -5.7014412  0.188279E-02  0.793E+00    0.16       1.0  T
+ 131     -5.7184690 -0.170278E-01  0.770E+00    0.17       1.0  T
+ 132     -5.9909211 -0.272452E+00  0.418E+00    0.02       1.0  T
+ 133      0.9500552  0.694098E+01  0.210E+01    0.40       1.0  T
+ 134     -2.9048770 -0.385493E+01  0.117E+01    0.34       1.0  T
+ 135     -5.6993154 -0.279444E+01  0.779E+00    0.15       1.0  T
+ 136     -5.6944873  0.482808E-02  0.762E+00    0.16       1.0  T
+ 137     -5.6969199 -0.243260E-02  0.763E+00    0.16       1.0  T
+ 138     -5.6969747 -0.547691E-04  0.763E+00    0.16       1.0  T
+ 139     -5.6973040 -0.329328E-03  0.764E+00    0.16       1.0  T
+ 140     -5.7000862 -0.278217E-02  0.758E+00    0.16       1.0  T
+ 141     -5.6999934  0.928607E-04  0.749E+00    0.16       1.0  T
+ 142     -5.6981767  0.181666E-02  0.739E+00    0.16       1.0  T
+ 143     -5.6961282  0.204853E-02  0.728E+00    0.16       1.0  T
+ 144     -5.6963706 -0.242470E-03  0.720E+00    0.16       1.0  T
+ 145     -5.6966232 -0.252592E-03  0.708E+00    0.16       1.0  T
+ 146     -5.6965458  0.774313E-04  0.691E+00    0.16       1.0  T
+ 147     -5.6938476  0.269819E-02  0.678E+00    0.16       1.0  T
+ 148     -5.6560315  0.378161E-01  0.658E+00    0.16       1.0  T
+ 149     -2.9790801  0.267695E+01  0.111E+01    0.27       1.0  T
+ 150      0.6963335  0.367541E+01  0.203E+01    0.37       1.0  T
+ 151     -3.0006457 -0.369698E+01  0.111E+01    0.28       1.0  T
+ 152      1.1579843  0.415863E+01  0.209E+01    0.42       1.0  T
+ 153     -5.6767592 -0.683474E+01  0.945E+00    0.15       1.0  T
+ 154     -2.9751416  0.270162E+01  0.110E+01    0.30       1.0  T
+ 155      0.8093138  0.378446E+01  0.203E+01    0.39       1.0  T
+ 156     -3.0745240 -0.388384E+01  0.110E+01    0.21       1.0  T
+ 157      0.9543531  0.402888E+01  0.204E+01    0.41       1.0  T
+ 158     -5.4279898 -0.638234E+01  0.921E+00    0.08       1.0  T
+ 159     -2.9191907  0.250880E+01  0.113E+01    0.34       1.0  T
+ 160     -6.0274470 -0.310826E+01  0.500E+00    0.03       1.0  T
+ 161     -0.1107330  0.591671E+01  0.187E+01    0.22       1.0  T
+ 162     -2.9088409 -0.279811E+01  0.120E+01    0.35       1.0  T
+ 163     -5.7270469 -0.281821E+01  0.845E+00    0.15       1.0  T
+ 164     -5.7133499  0.136970E-01  0.733E+00    0.17       1.0  T
+ 165     -5.6994215  0.139284E-01  0.705E+00    0.17       1.0  T
+ 166     -5.6827753  0.166462E-01  0.697E+00    0.16       1.0  T
+ 167     -5.5993586  0.834167E-01  0.689E+00    0.13       1.0  T
+ 168     -2.9644769  0.263488E+01  0.110E+01    0.31       1.0  T
+ 169      0.9860309  0.395051E+01  0.205E+01    0.41       1.0  T
+ 170     -5.6975797 -0.668361E+01  0.993E+00    0.16       1.0  T
+ 171     -5.6939749  0.360478E-02  0.799E+00    0.16       1.0  T
+ 172     -5.6945230 -0.548061E-03  0.731E+00    0.16       1.0  T
+ 173     -4.1774282  0.151709E+01  0.869E+00    0.04       1.0  T
+ 174     -5.7428874 -0.156546E+01  0.775E+00    0.16       1.0  T
+ 175     -5.7074096  0.354778E-01  0.702E+00    0.16       1.0  T
+ 176     -5.6659947  0.414149E-01  0.697E+00    0.16       1.0  T
+ 177     -5.6880557 -0.220610E-01  0.697E+00    0.16       1.0  T
+ 178     -5.6874945  0.561270E-03  0.696E+00    0.16       1.0  T
+ 179     -5.6866289  0.865598E-03  0.696E+00    0.16       1.0  T
+ 180     -5.6897232 -0.309431E-02  0.698E+00    0.16       1.0  T
+ 181     -5.6921450 -0.242178E-02  0.700E+00    0.16       1.0  T
+ 182     -5.6963092 -0.416429E-02  0.703E+00    0.16       1.0  T
+ 183     -5.6999462 -0.363696E-02  0.703E+00    0.16       1.0  T
+ 184     -5.7013212 -0.137503E-02  0.702E+00    0.16       1.0  T
+ 185     -5.7013151  0.610349E-05  0.702E+00    0.16       1.0  T
+ 186     -5.7012031  0.112064E-03  0.702E+00    0.16       1.0  T
+ 187     -5.7014530 -0.249924E-03  0.702E+00    0.16       1.0  T
+ 188     -5.7004105  0.104244E-02  0.701E+00    0.16       1.0  T
+ 189     -5.6977741  0.263644E-02  0.694E+00    0.16       1.0  T
+ 190     -5.6952764  0.249774E-02  0.679E+00    0.16       1.0  T
+ 191     -5.6955125 -0.236166E-03  0.656E+00    0.17       1.0  T
+ 192     -5.6980053 -0.249278E-02  0.628E+00    0.17       1.0  T
+ 193     -5.7019134 -0.390806E-02  0.595E+00    0.17       1.0  T
+ 194     -5.7071254 -0.521203E-02  0.556E+00    0.17       1.0  T
+ 195     -5.7141889 -0.706345E-02  0.515E+00    0.17       1.0  T
+ 196     -5.7251100 -0.109212E-01  0.477E+00    0.17       1.0  T
+ 197     -5.7460031 -0.208931E-01  0.442E+00    0.17       1.0  T
+ 198     -5.7927270 -0.467239E-01  0.404E+00    0.17       1.0  T
+ 199     -5.8454877 -0.527607E-01  0.368E+00    0.16       1.0  T
+ 200     -5.7469907  0.984970E-01  0.435E+00    0.17       1.0  T
+ 201     -5.7384510  0.853972E-02  0.433E+00    0.17       1.0  T
+ 202     -5.2407234  0.497728E+00  0.863E+00    0.01       1.0  T
+ 203      1.1066867  0.634741E+01  0.240E+01    0.38       1.0  T
+ 204     -2.9016515 -0.400834E+01  0.115E+01    0.35       1.0  T
+ 205     -4.7087627 -0.180711E+01  0.843E+00    0.01       1.0  T
+ 206     -5.6822258 -0.973463E+00  0.103E+01    0.16       1.0  T
+ 207     -5.7188837 -0.366579E-01  0.600E+00    0.17       1.0  T
+ 208     -5.7102892  0.859453E-02  0.500E+00    0.17       1.0  T
+ 209     -5.7185912 -0.830202E-02  0.467E+00    0.17       1.0  T
+ 210     -5.7522723 -0.336811E-01  0.431E+00    0.17       1.0  T
+ 211     -6.0527399 -0.300468E+00  0.175E+00    0.09       1.0  T
+ 212     -5.7201904  0.332550E+00  0.470E+00    0.17       1.0  T
+ 213     -2.3917647  0.332843E+01  0.170E+01    0.08       1.0  T
+ 214     -2.8543503 -0.462586E+00  0.132E+01    0.37       1.0  T
+ 215     -5.7318099 -0.287746E+01  0.836E+00    0.14       1.0  T
+ 216      0.7002672  0.643208E+01  0.209E+01    0.37       1.0  T
+ 217     -4.7326540 -0.543292E+01  0.902E+00    0.02       1.0  T
+ 218     -5.6219655 -0.889311E+00  0.752E+00    0.14       1.0  T
+ 219     -5.6994718 -0.775063E-01  0.650E+00    0.16       1.0  T
+ 220     -5.7403462 -0.408745E-01  0.531E+00    0.17       1.0  T
+ 221     -5.5980077  0.142339E+00  0.663E+00    0.01       1.0  T
+ 222      1.0265763  0.662458E+01  0.231E+01    0.39       1.0  T
+ 223     -2.9319785 -0.395855E+01  0.112E+01    0.35       1.0  T
+ 224      1.1072275  0.403921E+01  0.205E+01    0.41       1.0  T
+ 225     -5.6755841 -0.678281E+01  0.125E+01    0.16       1.0  T
+ 226     -3.1387433  0.253684E+01  0.109E+01    0.17       1.0  T
+ 227      0.6677953  0.380654E+01  0.205E+01    0.36       1.0  T
+ 228     -2.9662074 -0.363400E+01  0.114E+01    0.35       1.0  T
+ 229     -5.7895391 -0.282333E+01  0.835E+00    0.15       1.0  T
+ 230     -5.6887884  0.100751E+00  0.629E+00    0.16       1.0  T
+ 231     -5.7195500 -0.307617E-01  0.522E+00    0.17       1.0  T
+ 232     -5.8392197 -0.119670E+00  0.390E+00    0.16       1.0  T
+ 233     -6.0838183 -0.244599E+00  0.155E+00    0.07       1.0  T
+ 234     -5.7619505  0.321868E+00  0.440E+00    0.17       1.0  T
+ 235     -5.3965737  0.365377E+00  0.791E+00    0.01       1.0  T
+ 236      1.1413017  0.653788E+01  0.236E+01    0.39       1.0  T
+ 237     -5.6446863 -0.678599E+01  0.771E+00    0.14       1.0  T
+ 238     -5.6894124 -0.447261E-01  0.592E+00    0.16       1.0  T
+ 239     -5.7320597 -0.426473E-01  0.456E+00    0.17       1.0  T
+ 240     -5.8147905 -0.827308E-01  0.382E+00    0.17       1.0  T
+ 241     -6.0156532 -0.200863E+00  0.207E+00    0.10       1.0  T
+ 242     -5.7301043  0.285549E+00  0.453E+00    0.17       1.0  T
+ 243     -3.4597885  0.227032E+01  0.144E+01    0.04       1.0  T
+ 244     -2.8886605  0.571128E+00  0.122E+01    0.37       1.0  T
+ 245     -5.9931850 -0.310452E+01  0.510E+00    0.02       1.0  T
+ 246     -5.8920611  0.101124E+00  0.418E+00    0.01       1.0  T
+ 247     -6.0849322 -0.192871E+00  0.445E+00    0.05       1.0  T
+ 248     -5.7941880  0.290744E+00  0.660E+00    0.16       1.0  T
+ 249      0.6389635  0.643315E+01  0.222E+01    0.35       1.0  T
+ 250     -2.9136454 -0.355261E+01  0.116E+01    0.35       1.0  T
+
+   *** convergence criteria cannot be satisfied within 250 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.4110347             -11.1848
+       ...           ...                  ...                  ...
+         3        2.0000           -0.3421395              -9.3101
+         4        2.0000           -0.3354801              -9.1289
+         5        2.0000           -0.3174747              -8.6389
+         6        2.0000           -0.3044858              -8.2855
+         7        2.0000           -0.3004625              -8.1760
+         8        2.0000           -0.2937425              -7.9931
+         9        1.9976           -0.2881439              -7.8408 (HOMO)
+        10        0.0024           -0.2753779              -7.4934 (LUMO)
+        11        0.0000           -0.2702383              -7.3536
+        12                         -0.2654118              -7.2222
+        13                         -0.2624502              -7.1416
+        14                         -0.2539349              -6.9099
+       ...                                ...                  ...
+        24                         -0.0310665              -0.8454
+      -------------------------------------------------------------
+                  HL-Gap            0.0127661 Eh            0.3474 eV
+             Fermi-level           -0.2817617 Eh           -7.6671 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  1.228 sec
+ SCC setup                      ...        0 min,  0.000 sec (  0.010%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.003%)
+ classical contributions        ...        0 min,  0.000 sec (  0.002%)
+ integral evaluation            ...        0 min,  0.001 sec (  0.063%)
+ iterations                     ...        0 min,  1.225 sec ( 99.796%)
+ molecular gradient             ...        0 min,  0.001 sec (  0.111%)
+ printout                       ...        0 min,  0.000 sec (  0.012%)
+
+########################################################################
+[ERROR] Program stopped due to fatal error
+-3- Single point calculation terminated
+-2- xtb_calculator_singlepoint: Electronic structure method terminated
+-1- scf: Self consistent charge iterator did not converge
+########################################################################
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.6.1 (unknown) compiled by 'builduser@buildhost' on 2023-08-07
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/04/19 at 21:40:47.039     
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /usr/bin/xtb random_d1.80_001_m1_XTB.xyz --grad -c 0 -u 0 -P 1 --namespace random_d1.80_001_m1 --input random_d1.80_001_m1_XTB.input.tmp --acc 0.200000
+          calculation namespace      : random_d1.80_001_m1
+          coordinate file            : random_d1.80_001_m1_XTB.xyz
+          omp threads                :                     1
+
+   ID    Z sym.   atoms
+    1    5 B      1-6
+
+molecular fragmentation (1/2 indicates fragments):
+122222
+# atoms in fragment 1/2:     1     5
+ fragment masses (1/2) :       10.81       54.06
+CMA distance (Bohr)    :   6.071
+constraining FC (au)   :  0.0500
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  24          :
+          :  # atomic orbitals                  24          :
+          :  # shells                           12          :
+          :  # electrons                        18          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                      false          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    0.2000000          :
+          :  -> integral cutoff          0.3198970E+02      :
+          :  -> integral neglect         0.2000000E-08      :
+          :  -> SCF convergence          0.2000000E-06 Eh   :
+          :  -> wf. convergence          0.2000000E-04 e    :
+          :  Broyden damping             0.4000000          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1     -5.6233537 -0.562335E+01  0.186E+01    0.13       0.0  T
+   2      3.5857003  0.920905E+01  0.270E+01    0.01       1.0  T
+   3      3.0649213 -0.520779E+00  0.257E+01    0.14       1.0  T
+   4      3.1175347  0.526134E-01  0.227E+01    0.27       1.0  T
+   5      0.5892793 -0.252826E+01  0.201E+01    0.01       1.0  T
+   6      0.5035238 -0.857555E-01  0.219E+01    0.09       1.0  T
+   7     -3.2702548 -0.377378E+01  0.152E+01    0.06       1.0  T
+   8     -0.6956225  0.257463E+01  0.171E+01    0.04       1.0  T
+   9     -0.8697212 -0.174099E+00  0.189E+01    0.22       1.0  T
+  10     -4.9186894 -0.404897E+01  0.116E+01    0.38       1.0  T
+  11     -5.0974328 -0.178743E+00  0.104E+01    0.24       1.0  T
+  12     -4.8659310  0.231502E+00  0.107E+01    0.43       1.0  T
+  13     -4.8698812 -0.395026E-02  0.107E+01    0.43       1.0  T
+  14      0.8728346  0.574272E+01  0.223E+01    0.38       1.0  T
+  15     -5.5332500 -0.640608E+01  0.893E+00    0.02       1.0  T
+  16     -5.6365682 -0.103318E+00  0.771E+00    0.01       1.0  T
+  17     -5.3256878  0.310880E+00  0.870E+00    0.01       1.0  T
+  18     -5.6604260 -0.334738E+00  0.759E+00    0.01       1.0  T
+  19     -5.6530107  0.741520E-02  0.766E+00    0.01       1.0  T
+  20     -5.6707617 -0.177510E-01  0.808E+00    0.01       1.0  T
+  21     -6.0210413 -0.350280E+00  0.750E+00    0.07       1.0  T
+  22     -6.0394459 -0.184046E-01  0.599E+00    0.06       1.0  T
+  23     -5.9821267  0.573192E-01  0.648E+00    0.10       1.0  T
+  24     -5.8976744  0.844523E-01  0.689E+00    0.12       1.0  T
+  25     -5.8947590  0.291548E-02  0.692E+00    0.12       1.0  T
+  26     -5.7349945  0.159764E+00  0.857E+00    0.14       1.0  T
+  27     -5.7192291  0.157654E-01  0.896E+00    0.14       1.0  T
+  28     -5.6990415  0.201876E-01  0.913E+00    0.14       1.0  T
+  29     -5.7281313 -0.290898E-01  0.930E+00    0.14       1.0  T
+  30     -5.7308157 -0.268432E-02  0.910E+00    0.14       1.0  T
+  31      1.0654042  0.679622E+01  0.225E+01    0.43       1.0  T
+  32      1.1287273  0.633231E-01  0.228E+01    0.41       1.0  T
+  33      1.2122294  0.835021E-01  0.237E+01    0.40       1.0  T
+  34      1.2120545 -0.174902E-03  0.237E+01    0.40       1.0  T
+  35      1.2154374  0.338291E-02  0.236E+01    0.40       1.0  T
+  36      1.2145837 -0.853700E-03  0.236E+01    0.40       1.0  T
+  37      1.1964492 -0.181346E-01  0.242E+01    0.40       1.0  T
+  38      1.1891165 -0.733262E-02  0.241E+01    0.40       1.0  T
+  39      1.2035227  0.144062E-01  0.239E+01    0.41       1.0  T
+  40      1.2088366  0.531389E-02  0.238E+01    0.40       1.0  T
+  41      1.1943693 -0.144673E-01  0.235E+01    0.40       1.0  T
+  42      1.1367984 -0.575709E-01  0.228E+01    0.39       1.0  T
+  43      0.9983785 -0.138420E+00  0.224E+01    0.39       1.0  T
+  44      0.9473597 -0.510188E-01  0.223E+01    0.39       1.0  T
+  45      0.8138051 -0.133555E+00  0.220E+01    0.37       1.0  T
+  46      0.9081635  0.943585E-01  0.222E+01    0.38       1.0  T
+  47      1.0868770  0.178713E+00  0.226E+01    0.39       1.0  T
+  48      1.0896591  0.278208E-02  0.226E+01    0.39       1.0  T
+  49      1.0848179 -0.484119E-02  0.226E+01    0.39       1.0  T
+  50      1.1181341  0.333162E-01  0.227E+01    0.39       1.0  T
+  51      1.1877816  0.696475E-01  0.232E+01    0.39       1.0  T
+  52      1.1629548 -0.248268E-01  0.229E+01    0.39       1.0  T
+  53      1.1545760 -0.837873E-02  0.229E+01    0.39       1.0  T
+  54      1.1684714  0.138954E-01  0.230E+01    0.39       1.0  T
+  55     -3.5311315 -0.469960E+01  0.109E+01    0.10       1.0  T
+  56     -5.4486028 -0.191747E+01  0.739E+00    0.09       1.0  T
+  57      1.2130801  0.666168E+01  0.242E+01    0.40       1.0  T
+  58     -5.5184161 -0.673150E+01  0.690E+00    0.01       1.0  T
+  59     -5.6921662 -0.173750E+00  0.665E+00    0.16       1.0  T
+  60     -2.9131654  0.277900E+01  0.120E+01    0.34       1.0  T
+  61     -4.9807742 -0.206761E+01  0.735E+00    0.03       1.0  T
+  62     -5.7635956 -0.782821E+00  0.549E+00    0.17       1.0  T
+  63     -5.6794350  0.841605E-01  0.560E+00    0.16       1.0  T
+  64     -5.6798918 -0.456762E-03  0.558E+00    0.16       1.0  T
+  65     -2.8764937  0.280340E+01  0.120E+01    0.39       1.0  T
+  66     -2.8775115 -0.101785E-02  0.120E+01    0.39       1.0  T
+  67     -2.8532922  0.242194E-01  0.124E+01    0.39       1.0  T
+  68     -2.8538090 -0.516813E-03  0.123E+01    0.40       1.0  T
+  69     -2.8664633 -0.126543E-01  0.122E+01    0.38       1.0  T
+  70     -2.8690295 -0.256629E-02  0.124E+01    0.37       1.0  T
+  71     -2.8798584 -0.108289E-01  0.123E+01    0.35       1.0  T
+  72     -2.8763696  0.348885E-02  0.124E+01    0.35       1.0  T
+  73     -2.8729134  0.345617E-02  0.126E+01    0.35       1.0  T
+  74     -2.8735439 -0.630478E-03  0.125E+01    0.35       1.0  T
+  75     -2.8750164 -0.147255E-02  0.125E+01    0.35       1.0  T
+  76     -2.8798937 -0.487731E-02  0.124E+01    0.35       1.0  T
+  77     -2.8819134 -0.201967E-02  0.123E+01    0.35       1.0  T
+  78     -2.8846131 -0.269970E-02  0.123E+01    0.35       1.0  T
+  79     -2.8740064  0.106067E-01  0.125E+01    0.36       1.0  T
+  80     -2.8725935  0.141287E-02  0.126E+01    0.36       1.0  T
+  81     -2.8721630  0.430549E-03  0.125E+01    0.36       1.0  T
+  82     -2.8677317  0.443132E-02  0.125E+01    0.37       1.0  T
+  83     -2.8648742  0.285745E-02  0.125E+01    0.37       1.0  T
+  84     -2.8636256  0.124857E-02  0.126E+01    0.37       1.0  T
+  85     -2.8645419 -0.916218E-03  0.127E+01    0.37       1.0  T
+  86     -2.8701837 -0.564184E-02  0.127E+01    0.37       1.0  T
+  87     -2.8750796 -0.489592E-02  0.127E+01    0.37       1.0  T
+  88     -2.8764967 -0.141712E-02  0.127E+01    0.36       1.0  T
+  89     -2.8763199  0.176803E-03  0.127E+01    0.36       1.0  T
+  90     -2.8776928 -0.137291E-02  0.126E+01    0.36       1.0  T
+  91     -2.8797532 -0.206041E-02  0.126E+01    0.36       1.0  T
+  92     -2.8879244 -0.817117E-02  0.123E+01    0.36       1.0  T
+  93     -2.9074857 -0.195613E-01  0.117E+01    0.35       1.0  T
+  94      1.1439370  0.405142E+01  0.220E+01    0.41       1.0  T
+  95      1.1085238 -0.354132E-01  0.227E+01    0.39       1.0  T
+  96     -2.9065239 -0.401505E+01  0.119E+01    0.35       1.0  T
+  97     -5.7828461 -0.287632E+01  0.644E+00    0.15       1.0  T
+  98     -3.1959299  0.258692E+01  0.109E+01    0.15       1.0  T
+  99      1.1871620  0.438309E+01  0.221E+01    0.41       1.0  T
+ 100      0.7308209 -0.456341E+00  0.212E+01    0.37       1.0  T
+ 101     -2.8904722 -0.362129E+01  0.121E+01    0.36       1.0  T
+ 102      1.1880809  0.407855E+01  0.219E+01    0.42       1.0  T
+ 103     -2.8892850 -0.407737E+01  0.117E+01    0.38       1.0  T
+ 104      1.1980145  0.408730E+01  0.219E+01    0.42       1.0  T
+ 105     -2.9216617 -0.411968E+01  0.114E+01    0.37       1.0  T
+ 106      1.2061072  0.412777E+01  0.219E+01    0.42       1.0  T
+ 107     -5.6772238 -0.688333E+01  0.719E+00    0.15       1.0  T
+ 108     -2.8770778  0.280015E+01  0.120E+01    0.36       1.0  T
+ 109      1.1352832  0.401236E+01  0.217E+01    0.41       1.0  T
+ 110     -4.2496472 -0.538493E+01  0.877E+00    0.04       1.0  T
+ 111     -5.6975001 -0.144785E+01  0.668E+00    0.16       1.0  T
+ 112     -2.9395873  0.275791E+01  0.112E+01    0.33       1.0  T
+ 113      1.2053163  0.414490E+01  0.218E+01    0.42       1.0  T
+ 114     -5.6947431 -0.690006E+01  0.751E+00    0.16       1.0  T
+ 115     -2.9549558  0.273979E+01  0.112E+01    0.32       1.0  T
+ 116      1.1592289  0.411418E+01  0.216E+01    0.41       1.0  T
+ 117     -5.4657087 -0.662494E+01  0.748E+00    0.09       1.0  T
+ 118     -2.8972982  0.256841E+01  0.117E+01    0.35       1.0  T
+ 119      1.0559201  0.395322E+01  0.212E+01    0.41       1.0  T
+ 120     -2.9504142 -0.400633E+01  0.112E+01    0.34       1.0  T
+ 121      1.1319756  0.408239E+01  0.213E+01    0.42       1.0  T
+ 122     -3.3696474 -0.450162E+01  0.104E+01    0.12       1.0  T
+ 123     -6.0532304 -0.268358E+01  0.418E+00    0.04       1.0  T
+ 124      0.8722474  0.692548E+01  0.210E+01    0.39       1.0  T
+ 125     -2.8990307 -0.377128E+01  0.116E+01    0.35       1.0  T
+ 126     -3.2227871 -0.323756E+00  0.128E+01    0.04       1.0  T
+ 127     -2.9126514  0.310136E+00  0.114E+01    0.38       1.0  T
+ 128      1.1512993  0.406395E+01  0.212E+01    0.41       1.0  T
+ 129     -5.7033240 -0.685462E+01  0.840E+00    0.16       1.0  T
+ 130     -5.7014412  0.188279E-02  0.793E+00    0.16       1.0  T
+ 131     -5.7184690 -0.170278E-01  0.770E+00    0.17       1.0  T
+ 132     -5.9909211 -0.272452E+00  0.418E+00    0.02       1.0  T
+ 133      0.9500552  0.694098E+01  0.210E+01    0.40       1.0  T
+ 134     -2.9048770 -0.385493E+01  0.117E+01    0.34       1.0  T
+ 135     -5.6993154 -0.279444E+01  0.779E+00    0.15       1.0  T
+ 136     -5.6944873  0.482808E-02  0.762E+00    0.16       1.0  T
+ 137     -5.6969199 -0.243260E-02  0.763E+00    0.16       1.0  T
+ 138     -5.6969747 -0.547691E-04  0.763E+00    0.16       1.0  T
+ 139     -5.6973040 -0.329328E-03  0.764E+00    0.16       1.0  T
+ 140     -5.7000862 -0.278217E-02  0.758E+00    0.16       1.0  T
+ 141     -5.6999934  0.928607E-04  0.749E+00    0.16       1.0  T
+ 142     -5.6981767  0.181666E-02  0.739E+00    0.16       1.0  T
+ 143     -5.6961282  0.204853E-02  0.728E+00    0.16       1.0  T
+ 144     -5.6963706 -0.242470E-03  0.720E+00    0.16       1.0  T
+ 145     -5.6966232 -0.252592E-03  0.708E+00    0.16       1.0  T
+ 146     -5.6965458  0.774313E-04  0.691E+00    0.16       1.0  T
+ 147     -5.6938476  0.269819E-02  0.678E+00    0.16       1.0  T
+ 148     -5.6560315  0.378161E-01  0.658E+00    0.16       1.0  T
+ 149     -2.9790801  0.267695E+01  0.111E+01    0.27       1.0  T
+ 150      0.6963335  0.367541E+01  0.203E+01    0.37       1.0  T
+ 151     -3.0006457 -0.369698E+01  0.111E+01    0.28       1.0  T
+ 152      1.1579843  0.415863E+01  0.209E+01    0.42       1.0  T
+ 153     -5.6767592 -0.683474E+01  0.945E+00    0.15       1.0  T
+ 154     -2.9751416  0.270162E+01  0.110E+01    0.30       1.0  T
+ 155      0.8093138  0.378446E+01  0.203E+01    0.39       1.0  T
+ 156     -3.0745240 -0.388384E+01  0.110E+01    0.21       1.0  T
+ 157      0.9543531  0.402888E+01  0.204E+01    0.41       1.0  T
+ 158     -5.4279898 -0.638234E+01  0.921E+00    0.08       1.0  T
+ 159     -2.9191907  0.250880E+01  0.113E+01    0.34       1.0  T
+ 160     -6.0274470 -0.310826E+01  0.500E+00    0.03       1.0  T
+ 161     -0.1107330  0.591671E+01  0.187E+01    0.22       1.0  T
+ 162     -2.9088409 -0.279811E+01  0.120E+01    0.35       1.0  T
+ 163     -5.7270469 -0.281821E+01  0.845E+00    0.15       1.0  T
+ 164     -5.7133499  0.136970E-01  0.733E+00    0.17       1.0  T
+ 165     -5.6994215  0.139284E-01  0.705E+00    0.17       1.0  T
+ 166     -5.6827753  0.166462E-01  0.697E+00    0.16       1.0  T
+ 167     -5.5993586  0.834167E-01  0.689E+00    0.13       1.0  T
+ 168     -2.9644769  0.263488E+01  0.110E+01    0.31       1.0  T
+ 169      0.9860309  0.395051E+01  0.205E+01    0.41       1.0  T
+ 170     -5.6975797 -0.668361E+01  0.993E+00    0.16       1.0  T
+ 171     -5.6939749  0.360478E-02  0.799E+00    0.16       1.0  T
+ 172     -5.6945230 -0.548061E-03  0.731E+00    0.16       1.0  T
+ 173     -4.1774282  0.151709E+01  0.869E+00    0.04       1.0  T
+ 174     -5.7428874 -0.156546E+01  0.775E+00    0.16       1.0  T
+ 175     -5.7074096  0.354778E-01  0.702E+00    0.16       1.0  T
+ 176     -5.6659947  0.414149E-01  0.697E+00    0.16       1.0  T
+ 177     -5.6880557 -0.220610E-01  0.697E+00    0.16       1.0  T
+ 178     -5.6874945  0.561270E-03  0.696E+00    0.16       1.0  T
+ 179     -5.6866289  0.865598E-03  0.696E+00    0.16       1.0  T
+ 180     -5.6897232 -0.309431E-02  0.698E+00    0.16       1.0  T
+ 181     -5.6921450 -0.242178E-02  0.700E+00    0.16       1.0  T
+ 182     -5.6963092 -0.416429E-02  0.703E+00    0.16       1.0  T
+ 183     -5.6999462 -0.363696E-02  0.703E+00    0.16       1.0  T
+ 184     -5.7013212 -0.137503E-02  0.702E+00    0.16       1.0  T
+ 185     -5.7013151  0.610349E-05  0.702E+00    0.16       1.0  T
+ 186     -5.7012031  0.112064E-03  0.702E+00    0.16       1.0  T
+ 187     -5.7014530 -0.249924E-03  0.702E+00    0.16       1.0  T
+ 188     -5.7004105  0.104244E-02  0.701E+00    0.16       1.0  T
+ 189     -5.6977741  0.263644E-02  0.694E+00    0.16       1.0  T
+ 190     -5.6952764  0.249774E-02  0.679E+00    0.16       1.0  T
+ 191     -5.6955125 -0.236166E-03  0.656E+00    0.17       1.0  T
+ 192     -5.6980053 -0.249278E-02  0.628E+00    0.17       1.0  T
+ 193     -5.7019134 -0.390806E-02  0.595E+00    0.17       1.0  T
+ 194     -5.7071254 -0.521203E-02  0.556E+00    0.17       1.0  T
+ 195     -5.7141889 -0.706345E-02  0.515E+00    0.17       1.0  T
+ 196     -5.7251100 -0.109212E-01  0.477E+00    0.17       1.0  T
+ 197     -5.7460031 -0.208931E-01  0.442E+00    0.17       1.0  T
+ 198     -5.7927270 -0.467239E-01  0.404E+00    0.17       1.0  T
+ 199     -5.8454877 -0.527607E-01  0.368E+00    0.16       1.0  T
+ 200     -5.7469907  0.984970E-01  0.435E+00    0.17       1.0  T
+ 201     -5.7384510  0.853972E-02  0.433E+00    0.17       1.0  T
+ 202     -5.2407234  0.497728E+00  0.863E+00    0.01       1.0  T
+ 203      1.1066867  0.634741E+01  0.240E+01    0.38       1.0  T
+ 204     -2.9016515 -0.400834E+01  0.115E+01    0.35       1.0  T
+ 205     -4.7087627 -0.180711E+01  0.843E+00    0.01       1.0  T
+ 206     -5.6822258 -0.973463E+00  0.103E+01    0.16       1.0  T
+ 207     -5.7188837 -0.366579E-01  0.600E+00    0.17       1.0  T
+ 208     -5.7102892  0.859453E-02  0.500E+00    0.17       1.0  T
+ 209     -5.7185912 -0.830202E-02  0.467E+00    0.17       1.0  T
+ 210     -5.7522723 -0.336811E-01  0.431E+00    0.17       1.0  T
+ 211     -6.0527399 -0.300468E+00  0.175E+00    0.09       1.0  T
+ 212     -5.7201904  0.332550E+00  0.470E+00    0.17       1.0  T
+ 213     -2.3917647  0.332843E+01  0.170E+01    0.08       1.0  T
+ 214     -2.8543503 -0.462586E+00  0.132E+01    0.37       1.0  T
+ 215     -5.7318099 -0.287746E+01  0.836E+00    0.14       1.0  T
+ 216      0.7002672  0.643208E+01  0.209E+01    0.37       1.0  T
+ 217     -4.7326540 -0.543292E+01  0.902E+00    0.02       1.0  T
+ 218     -5.6219655 -0.889311E+00  0.752E+00    0.14       1.0  T
+ 219     -5.6994718 -0.775063E-01  0.650E+00    0.16       1.0  T
+ 220     -5.7403462 -0.408745E-01  0.531E+00    0.17       1.0  T
+ 221     -5.5980077  0.142339E+00  0.663E+00    0.01       1.0  T
+ 222      1.0265763  0.662458E+01  0.231E+01    0.39       1.0  T
+ 223     -2.9319785 -0.395855E+01  0.112E+01    0.35       1.0  T
+ 224      1.1072275  0.403921E+01  0.205E+01    0.41       1.0  T
+ 225     -5.6755841 -0.678281E+01  0.125E+01    0.16       1.0  T
+ 226     -3.1387433  0.253684E+01  0.109E+01    0.17       1.0  T
+ 227      0.6677953  0.380654E+01  0.205E+01    0.36       1.0  T
+ 228     -2.9662074 -0.363400E+01  0.114E+01    0.35       1.0  T
+ 229     -5.7895391 -0.282333E+01  0.835E+00    0.15       1.0  T
+ 230     -5.6887884  0.100751E+00  0.629E+00    0.16       1.0  T
+ 231     -5.7195500 -0.307617E-01  0.522E+00    0.17       1.0  T
+ 232     -5.8392197 -0.119670E+00  0.390E+00    0.16       1.0  T
+ 233     -6.0838183 -0.244599E+00  0.155E+00    0.07       1.0  T
+ 234     -5.7619505  0.321868E+00  0.440E+00    0.17       1.0  T
+ 235     -5.3965737  0.365377E+00  0.791E+00    0.01       1.0  T
+ 236      1.1413017  0.653788E+01  0.236E+01    0.39       1.0  T
+ 237     -5.6446863 -0.678599E+01  0.771E+00    0.14       1.0  T
+ 238     -5.6894124 -0.447261E-01  0.592E+00    0.16       1.0  T
+ 239     -5.7320597 -0.426473E-01  0.456E+00    0.17       1.0  T
+ 240     -5.8147905 -0.827308E-01  0.382E+00    0.17       1.0  T
+ 241     -6.0156532 -0.200863E+00  0.207E+00    0.10       1.0  T
+ 242     -5.7301043  0.285549E+00  0.453E+00    0.17       1.0  T
+ 243     -3.4597885  0.227032E+01  0.144E+01    0.04       1.0  T
+ 244     -2.8886605  0.571128E+00  0.122E+01    0.37       1.0  T
+ 245     -5.9931850 -0.310452E+01  0.510E+00    0.02       1.0  T
+ 246     -5.8920611  0.101124E+00  0.418E+00    0.01       1.0  T
+ 247     -6.0849322 -0.192871E+00  0.445E+00    0.05       1.0  T
+ 248     -5.7941880  0.290744E+00  0.660E+00    0.16       1.0  T
+ 249      0.6389635  0.643315E+01  0.222E+01    0.35       1.0  T
+ 250     -2.9136454 -0.355261E+01  0.116E+01    0.35       1.0  T
+
+   *** convergence criteria cannot be satisfied within 250 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.4110347             -11.1848
+       ...           ...                  ...                  ...
+         3        2.0000           -0.3421395              -9.3101
+         4        2.0000           -0.3354801              -9.1289
+         5        2.0000           -0.3174747              -8.6389
+         6        2.0000           -0.3044858              -8.2855
+         7        2.0000           -0.3004625              -8.1760
+         8        2.0000           -0.2937425              -7.9931
+         9        1.9976           -0.2881439              -7.8408 (HOMO)
+        10        0.0024           -0.2753779              -7.4934 (LUMO)
+        11        0.0000           -0.2702383              -7.3536
+        12                         -0.2654118              -7.2222
+        13                         -0.2624502              -7.1416
+        14                         -0.2539349              -6.9099
+       ...                                ...                  ...
+        24                         -0.0310665              -0.8454
+      -------------------------------------------------------------
+                  HL-Gap            0.0127661 Eh            0.3474 eV
+             Fermi-level           -0.2817617 Eh           -7.6671 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  1.242 sec
+ SCC setup                      ...        0 min,  0.000 sec (  0.012%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.003%)
+ classical contributions        ...        0 min,  0.000 sec (  0.002%)
+ integral evaluation            ...        0 min,  0.001 sec (  0.055%)
+ iterations                     ...        0 min,  1.239 sec ( 99.802%)
+ molecular gradient             ...        0 min,  0.001 sec (  0.112%)
+ printout                       ...        0 min,  0.000 sec (  0.011%)
+
+########################################################################
+[ERROR] Program stopped due to fatal error
+-3- Single point calculation terminated
+-2- xtb_calculator_singlepoint: Electronic structure method terminated
+-1- scf: Self consistent charge iterator did not converge
+########################################################################
+[file orca_main/main_driver_opt1.cpp, line 1922]: ORCA finished with an error in the energy calculation
+
+[file orca_main/main_driver_opt1.cpp, line 1922]: ORCA finished with an error in the energy calculation
+

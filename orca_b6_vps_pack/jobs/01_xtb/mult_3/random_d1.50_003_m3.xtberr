@@ -1,0 +1,13 @@
+ERROR STOP 
+
+Error termination. Backtrace:
+#0  0xd8cb2e23e59 in ???
+#1  0xd8cb2e24a71 in ???
+#2  0x5c403a5f95df in ???
+#3  0x5c403a732ed9 in ???
+#4  0x5c403a5b62d6 in ???
+#5  0xd8cb2a2a1c9 in ???
+#6  0xd8cb2a2a28a in __libc_start_main
+#7  0x5c403a5b6504 in ???
+#8  0xffffffffffffffff in ???
+abnormal termination of xtb

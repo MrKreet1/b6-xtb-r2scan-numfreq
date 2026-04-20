@@ -1,0 +1,25 @@
+[2026-04-19 21:40:54] [DONE 30/50] jobs/01_xtb/mult_3/random_d1.50_002_m3.inp
+[2026-04-19 21:40:54] [DONE 26/50] jobs/01_xtb/mult_3/random_d1.40_001_m3.inp
+[2026-04-19 21:40:54] [DONE 29/50] jobs/01_xtb/mult_3/random_d1.50_001_m3.inp
+[2026-04-19 21:40:54] [DONE 27/50] jobs/01_xtb/mult_3/random_d1.40_002_m3.inp
+[2026-04-19 21:40:54] [DONE 28/50] jobs/01_xtb/mult_3/random_d1.40_003_m3.inp
+[2026-04-19 21:40:54] [FAIL 31/50] jobs/01_xtb/mult_3/random_d1.50_003_m3.inp rc=0
+[2026-04-19 21:40:55] [DONE 33/50] jobs/01_xtb/mult_3/random_d1.60_002_m3.inp
+[2026-04-19 21:40:57] [DONE 32/50] jobs/01_xtb/mult_3/random_d1.60_001_m3.inp
+[2026-04-19 21:40:57] [DONE 39/50] jobs/01_xtb/mult_3/random_d1.80_002_m3.inp
+[2026-04-19 21:40:57] [DONE 37/50] jobs/01_xtb/mult_3/random_d1.70_003_m3.inp
+[2026-04-19 21:40:57] [DONE 35/50] jobs/01_xtb/mult_3/random_d1.70_001_m3.inp
+[2026-04-19 21:40:57] [DONE 36/50] jobs/01_xtb/mult_3/random_d1.70_002_m3.inp
+[2026-04-19 21:40:58] [DONE 34/50] jobs/01_xtb/mult_3/random_d1.60_003_m3.inp
+[2026-04-19 21:40:58] [DONE 41/50] jobs/01_xtb/mult_3/ring6_d1.40_m3.inp
+[2026-04-19 21:40:58] [DONE 38/50] jobs/01_xtb/mult_3/random_d1.80_001_m3.inp
+[2026-04-19 21:40:59] [DONE 40/50] jobs/01_xtb/mult_3/random_d1.80_003_m3.inp
+[2026-04-19 21:41:00] [DONE 42/50] jobs/01_xtb/mult_3/ring6_d1.50_m3.inp
+[2026-04-19 21:41:00] [DONE 43/50] jobs/01_xtb/mult_3/ring6_d1.60_m3.inp
+[2026-04-19 21:41:00] [DONE 44/50] jobs/01_xtb/mult_3/ring6_d1.70_m3.inp
+[2026-04-19 21:41:00] [DONE 45/50] jobs/01_xtb/mult_3/ring6_d1.80_m3.inp
+[2026-04-19 21:41:01] [DONE 47/50] jobs/01_xtb/mult_3/zigzag_chain6_d1.50_m3.inp
+[2026-04-19 21:41:01] [DONE 46/50] jobs/01_xtb/mult_3/zigzag_chain6_d1.40_m3.inp
+[2026-04-19 21:41:01] [DONE 48/50] jobs/01_xtb/mult_3/zigzag_chain6_d1.60_m3.inp
+[2026-04-19 21:41:03] [DONE 49/50] jobs/01_xtb/mult_3/zigzag_chain6_d1.70_m3.inp
+[2026-04-19 21:41:03] [DONE 50/50] jobs/01_xtb/mult_3/zigzag_chain6_d1.80_m3.inp

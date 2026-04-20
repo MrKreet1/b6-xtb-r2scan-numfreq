@@ -1,0 +1,2936 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
+            ##       ##  #######   ##           ,######,      #####,      #          
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.1.1  -  RELEASE   -
+                                (GIT: $487d211c$)
+                          ($2025-11-21 10:33:24 +0100$)
+                                                                         
+                                  - NO-DMRG VERSION -                    
+                                                                         
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
+                                                                 
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson          : NEB                                           
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm           : Molecular dynamics                            
+  Ronald Cardenas        : ETS/NOCV                                      
+  Martina Colucci        : COVALED                                       
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo          : DFT-NL                                        
+  H. Jonsson             : NEB                                           
+  Holger Kruse           : gCP                                           
+  Marcel Mueller         : wB97X-3c, vDZP basis set                      
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Gianluca Regni         : ADLD/ADEX                                     
+  Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.0.0
+ For citations please refer to: https://libxc.gitlab.io
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Zen SINGLE_THREADED
+        Core in use  :  Zen
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+  ***********************************
+  * Starting time: Sun Apr 19 21:40:49 2026
+  * Host name:     vmi3233575
+  * Process ID:    967798
+  * Working dir.:  /root/orca_b6_vps_pack/jobs/01_xtb/mult_1
+  ***********************************
+
+NOTE: MaxCore=2000 MB was set to SCF,MP2,MDCI,CIPSI,MRCI,RASCI and CIS
+      => If you want to overwrite this, your respective input block should be placed after the MaxCore statement
+
+
+***************************************
+The coordinates will be read from file: ../../../starts/ring6_d1.70.xyz
+***************************************
+
+
+Your calculation utilizes the semiempirical GFN2-xTB method
+Please cite in your paper:
+Bannwarth, C.; Ehlert S.; Grimme, S. J. Chem. Theory Comput. 2019, 15, 1652.
+   
+
+================================================================================
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+WARNING: Geometry Optimization
+  ===> : Switching off AutoStart
+         For restart on a previous wavefunction, please use MOREAD
+
+WARNING: Found dipole moment calculation with XTB calculation
+  ===> : Switching off dipole moment calculation
+
+Environment variable XTBEXE for xtb has been set!
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = ring6_d1.70_m1.inp
+|  1> ! GFN2-xTB TightSCF TightOpt
+|  2> 
+|  3> %pal
+|  4>   nprocs 1
+|  5> end
+|  6> 
+|  7> %maxcore 2000
+|  8> 
+|  9> * xyzfile 0 1 ../../../starts/ring6_d1.70.xyz
+| 10> 
+| 11>                          ****END OF INPUT****
+================================================================================
+
+                       *****************************
+                       * Geometry Optimization Run *
+                       *****************************
+
+Geometry optimization settings:
+Update method            Update   .... BFGS
+Choice of coordinates    CoordSys .... (2022) Redundant Internals
+Initial Hessian          InHess   .... Almloef's Model
+Max. no of cycles        MaxIter  .... 50
+
+Convergence Tolerances:
+Energy Change            TolE     ....  1.0000e-06 Eh
+Max. Gradient            TolMAXG  ....  1.0000e-04 Eh/bohr
+RMS Gradient             TolRMSG  ....  3.0000e-05 Eh/bohr
+Max. Displacement        TolMAXD  ....  1.0000e-03 bohr
+RMS Displacement         TolRMSD  ....  6.0000e-04 bohr
+Strict Convergence                .... False
+
+------------------------------------------------------------------------------
+                        ORCA OPTIMIZATION COORDINATE SETUP
+------------------------------------------------------------------------------
+
+The optimization will be done in redundant internal coordinates (2022)
+Making redundant internal coordinates   ...  (2022 redundants) done
+Evaluating the initial hessian          ...  (Almloef) done
+Evaluating the coordinates              ...  done
+Calculating the B-matrix                .... done
+Calculating the G-matrix                .... done
+The number of degrees of freedom        ....   18
+
+    -----------------------------------------------------------------
+                    Redundant Internal Coordinates
+
+
+    -----------------------------------------------------------------
+         Definition                    Initial Value    Approx d2E/dq
+    -----------------------------------------------------------------
+      1. B(B   1,B   0)                  1.7000         0.268404   
+      2. B(B   2,B   1)                  1.7000         0.268404   
+      3. B(B   3,B   2)                  1.7000         0.268404   
+      4. B(B   4,B   3)                  1.7000         0.268404   
+      5. B(B   5,B   4)                  1.7000         0.268404   
+      6. B(B   5,B   0)                  1.7000         0.268404   
+      7. A(B   1,B   0,B   5)          120.0000         0.335481   
+      8. A(B   0,B   1,B   2)          120.0000         0.335481   
+      9. A(B   1,B   2,B   3)          120.0000         0.335481   
+     10. A(B   2,B   3,B   4)          120.0000         0.335481   
+     11. A(B   3,B   4,B   5)          120.0000         0.335481   
+     12. A(B   0,B   5,B   4)          120.0000         0.335481   
+     13. D(B   2,B   1,B   0,B   5)      0.0000         0.010000   
+     14. D(B   3,B   2,B   1,B   0)      0.0000         0.010000   
+     15. D(B   4,B   3,B   2,B   1)      0.0000         0.010000   
+     16. D(B   5,B   4,B   3,B   2)      0.0000         0.010000   
+     17. D(B   0,B   5,B   4,B   3)      0.0000         0.010000   
+     18. D(B   4,B   5,B   0,B   1)      0.0000         0.010000   
+    -----------------------------------------------------------------
+
+Number of atoms                         .... 6
+Number of degrees of freedom            .... 18
+
+
+         *************************************************************
+         *                GEOMETRY OPTIMIZATION CYCLE   1            *
+         *************************************************************
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  B     1.700000    0.000000    0.000000
+  B     0.850000    1.472243    0.000000
+  B    -0.850000    1.472243    0.000000
+  B    -1.700000    0.000000    0.000000
+  B    -0.850000   -1.472243    0.000000
+  B     0.850000   -1.472243    0.000000
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB    ZA    FRAG    MASS        X           Y           Z
+   0 B   5.0000    0    10.810    3.212534    0.000000    0.000000
+   1 B   5.0000    0    10.810    1.606267    2.782136    0.000000
+   2 B   5.0000    0    10.810   -1.606267    2.782136    0.000000
+   3 B   5.0000    0    10.810   -3.212534    0.000000    0.000000
+   4 B   5.0000    0    10.810   -1.606267   -2.782136    0.000000
+   5 B   5.0000    0    10.810    1.606267   -2.782136    0.000000
+
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.6.1 (unknown) compiled by 'builduser@buildhost' on 2023-08-07
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/04/19 at 21:40:49.841     
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /usr/bin/xtb ring6_d1.70_m1_XTB.xyz --grad -c 0 -u 0 -P 1 --namespace ring6_d1.70_m1 --input ring6_d1.70_m1_XTB.input.tmp --acc 0.200000
+          calculation namespace      : ring6_d1.70_m1
+          coordinate file            : ring6_d1.70_m1_XTB.xyz
+          omp threads                :                     1
+
+   ID    Z sym.   atoms
+    1    5 B      1-6
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  24          :
+          :  # atomic orbitals                  24          :
+          :  # shells                           12          :
+          :  # electrons                        18          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                      false          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    0.2000000          :
+          :  -> integral cutoff          0.3198970E+02      :
+          :  -> integral neglect         0.2000000E-08      :
+          :  -> SCF convergence          0.2000000E-06 Eh   :
+          :  -> wf. convergence          0.2000000E-04 e    :
+          :  Broyden damping             0.4000000          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1     -6.9613714 -0.696137E+01  0.264E+01    0.00       0.0  T
+   2     -6.9619064 -0.534986E-03  0.158E+01    0.00       1.0  T
+   3     -6.9657217 -0.381531E-02  0.118E+00    0.00       1.0  T
+   4     -6.9657188  0.287416E-05  0.120E+00    0.00       1.0  T
+   5     -6.9657656 -0.468182E-04  0.125E-01    0.00       1.0  T
+   6     -6.9657097  0.558711E-04  0.184E-01    0.00       1.0  T
+   7     -6.9657842 -0.744943E-04  0.695E-03    0.00       5.9  T
+   8     -6.9657842 -0.136742E-08  0.292E-03    0.00      14.0  T
+   9     -6.9657842 -0.471692E-09  0.331E-05    0.00    1231.6  T
+  10     -6.9657842 -0.183586E-11  0.170E-05    0.00    2407.4  T
+
+   *** convergence criteria satisfied after 10 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.3981555             -10.8344
+       ...           ...                  ...                  ...
+         3        2.0000           -0.3698390             -10.0638
+         4        2.0000           -0.3292043              -8.9581
+         5        2.0000           -0.3292043              -8.9581
+         6        2.0000           -0.2992297              -8.1425
+         7        2.0000           -0.2787747              -7.5858
+         8        2.0000           -0.2626784              -7.1478
+         9        1.0000           -0.2310933              -6.2884 (HOMO)
+        10        1.0000           -0.2310933              -6.2884 (LUMO)
+        11                         -0.2120591              -5.7704
+        12                         -0.2120590              -5.7704
+        13                         -0.1684122              -4.5827
+        14                         -0.1418331              -3.8595
+       ...                                ...                  ...
+        24                          0.5743647              15.6293
+      -------------------------------------------------------------
+                  HL-Gap            0.0000000 Eh            0.0000 eV
+             Fermi-level           -0.2310933 Eh           -6.2884 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  0.010 sec
+ SCC setup                      ...        0 min,  0.000 sec (  1.474%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.448%)
+ classical contributions        ...        0 min,  0.000 sec (  0.474%)
+ integral evaluation            ...        0 min,  0.001 sec (  7.464%)
+ iterations                     ...        0 min,  0.004 sec ( 45.009%)
+ molecular gradient             ...        0 min,  0.004 sec ( 40.970%)
+ printout                       ...        0 min,  0.000 sec (  3.881%)
+
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         ::                     SUMMARY                     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         :: total energy              -6.930342490867 Eh    ::
+         :: gradient norm              0.177223142286 Eh/a0 ::
+         :: HOMO-LUMO gap              0.000000299616 eV    ::
+         ::.................................................::
+         :: SCC energy                -6.965784234041 Eh    ::
+         :: -> isotropic ES            0.047426024967 Eh    ::
+         :: -> anisotropic ES          0.006310537686 Eh    ::
+         :: -> anisotropic XC         -0.027021700332 Eh    ::
+         :: -> dispersion             -0.005022423811 Eh    ::
+         :: repulsion energy           0.035441133326 Eh    ::
+         :: add. restraining           0.000000000000 Eh    ::
+         :: total charge               0.000000000000 e     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Property printout bound to 'properties.out'
+
+           -------------------------------------------------
+          | TOTAL ENERGY               -6.930342490867 Eh   |
+          | GRADIENT NORM               0.177223142286 Eh/α |
+          | HOMO-LUMO GAP               0.000000299616 eV   |
+           -------------------------------------------------
+
+------------------------------------------------------------------------
+ * finished run on 2026/04/19 at 21:40:49.867     
+------------------------------------------------------------------------
+ total:
+ * wall-time:     0 d,  0 h,  0 min,  0.026 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.026 sec
+ * ratio c/w:     0.996 speedup
+ SCF:
+ * wall-time:     0 d,  0 h,  0 min,  0.010 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.010 sec
+ * ratio c/w:     1.000 speedup
+
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY        -6.930342490870
+-------------------------   --------------------
+
+
+-------------
+DIPOLE MOMENT
+-------------
+                                X             Y             Z
+Total Dipole Moment    :      0.00000      -0.00000       0.00000
+                        -----------------------------------------
+Magnitude (a.u.)       :      0.00000
+Magnitude (Debye)      :      0.00000
+
+
+------------------
+CARTESIAN GRADIENT
+------------------
+
+   1   B   :    0.072351071    0.000000005    0.000000000
+   2   B   :    0.036175431    0.062657879   -0.000000000
+   3   B   :   -0.036175427    0.062657884   -0.000000000
+   4   B   :   -0.072351072   -0.000000005    0.000000000
+   5   B   :   -0.036175430   -0.062657880    0.000000000
+   6   B   :    0.036175427   -0.062657883   -0.000000000
+
+Difference to translation invariance:
+           :    0.0000000000    0.0000000000   -0.0000000000
+
+Difference to rotation invariance:
+           :    0.0000000000    0.0000000000    0.0000000005
+
+Norm of the Cartesian gradient     ...    0.1772231423
+RMS gradient                       ...    0.0417718952
+MAX gradient                       ...    0.0723510722
+------------------------------------------------------------------------------
+                         ORCA GEOMETRY RELAXATION STEP
+------------------------------------------------------------------------------
+
+Reading the OPT-File                    .... done
+Getting information on internals        .... done
+Copying old internal coords+grads       .... done
+Making the new internal coordinates     .... (2022 redundants) done
+Validating the new internal coordinates .... (2022 redundants) done
+Calculating the B-matrix                .... done
+Calculating the G,G- and P matrices     .... done
+Transforming gradient to internals      .... done
+Projecting the internal gradient        .... done
+Number of atoms                         ....   6
+Number of internal coordinates          ....  18
+Current Energy                          ....    -6.930342491 Eh
+Current gradient norm                   ....     0.177223142 Eh/bohr
+Maximum allowed component of the step   ....  0.300
+Current trust radius                    ....  0.300
+Evaluating the initial hessian          ....  (Almloef) done
+Projecting the Hessian                  .... done
+Forming the augmented Hessian           .... done
+Diagonalizing the augmented Hessian     .... done
+Last element of RFO vector              ....  0.895458363
+Lowest eigenvalues of augmented Hessian:
+ -0.088100183  0.010000000  0.010000000  0.010000000  0.268403528
+Length of the computed step             ....  0.497114437
+Warning: the length of the step is outside the trust region - taking restricted step instead
+The input lambda is                     ....     0.009000
+   iter:   5  x=   -0.322326  g=    0.308380 f(x)=     0.000723
+The output lambda is                    ....    -0.322340 (8 iterations)
+The final length of the internal step   ....  0.300000000
+Converting the step to Cartesian space:
+ Initial RMS(Int)=    0.0707106781
+Transforming coordinates:
+ Iter   0:  RMS(Cart)=    0.0707106781 RMS(Int)=    0.0707106781
+done
+Storing new coordinates                 .... done
+
+                                .--------------------.
+          ----------------------|Geometry convergence|-------------------------
+          Item                value                   Tolerance       Converged
+          ---------------------------------------------------------------------
+          RMS gradient        0.0417718952            0.0000300000      NO
+          MAX gradient        0.0723510887            0.0001000000      NO
+          RMS step            0.0707106781            0.0006000000      NO
+          MAX step            0.1224745615            0.0010000000      NO
+          -------------------------------------------------------------------------
+          ........................................................
+          Max(Bonds)      0.0648      Max(Angles)    0.00
+          Max(Dihed)        0.00      Max(Improp)    0.00
+          ---------------------------------------------------------------------
+
+The optimization has not yet converged - more geometry cycles are needed
+
+
+    ---------------------------------------------------------------------------
+                         Redundant Internal Coordinates
+                            (Angstroem and degrees)
+
+        Definition                    Value    dE/dq     Step     New-Value
+    ----------------------------------------------------------------------------
+     1. B(B   1,B   0)                1.7000  0.072351 -0.0648    1.6352   
+     2. B(B   2,B   1)                1.7000  0.072351 -0.0648    1.6352   
+     3. B(B   3,B   2)                1.7000  0.072351 -0.0648    1.6352   
+     4. B(B   4,B   3)                1.7000  0.072351 -0.0648    1.6352   
+     5. B(B   5,B   4)                1.7000  0.072351 -0.0648    1.6352   
+     6. B(B   5,B   0)                1.7000  0.072351 -0.0648    1.6352   
+     7. A(B   1,B   0,B   5)          120.00  0.000000   -0.00    120.00   
+     8. A(B   0,B   1,B   2)          120.00 -0.000000    0.00    120.00   
+     9. A(B   1,B   2,B   3)          120.00 -0.000000    0.00    120.00   
+    10. A(B   2,B   3,B   4)          120.00  0.000000   -0.00    120.00   
+    11. A(B   3,B   4,B   5)          120.00 -0.000000    0.00    120.00   
+    12. A(B   0,B   5,B   4)          120.00 -0.000000    0.00    120.00   
+    13. D(B   2,B   1,B   0,B   5)      0.00 -0.000000    0.00      0.00   
+    14. D(B   3,B   2,B   1,B   0)      0.00  0.000000   -0.00     -0.00   
+    15. D(B   4,B   3,B   2,B   1)      0.00 -0.000000   -0.00     -0.00   
+    16. D(B   5,B   4,B   3,B   2)      0.00 -0.000000   -0.00     -0.00   
+    17. D(B   0,B   5,B   4,B   3)      0.00  0.000000    0.00      0.00   
+    18. D(B   4,B   5,B   0,B   1)      0.00 -0.000000   -0.00     -0.00   
+    ----------------------------------------------------------------------------
+
+Geometry step timings:
+Preparation and reading OPT file:      0.000 s ( 3.620 %)
+Internal coordinates            :      0.000 s ( 2.271 %)
+B/P matrices and projection     :      0.000 s (15.401 %)
+Hessian update/contruction      :      0.000 s (28.602 %)
+Making the step                 :      0.000 s (17.246 %)
+Converting the step to Cartesian:      0.000 s ( 2.981 %)
+Storing new data                :      0.000 s ( 3.620 %)
+Checking convergence            :      0.000 s ( 3.194 %)
+Final printing                  :      0.000 s (22.924 %)
+Total time                      :      0.001 s
+
+Time for energy+gradient        :      0.039 s
+Time for complete geometry iter :      0.043 s
+
+         *************************************************************
+         *                GEOMETRY OPTIMIZATION CYCLE   2            *
+         *************************************************************
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  B     1.635189   -0.000000    0.000000
+  B     0.817595    1.416115   -0.000000
+  B    -0.817595    1.416115   -0.000000
+  B    -1.635189    0.000000    0.000000
+  B    -0.817595   -1.416115    0.000000
+  B     0.817595   -1.416115   -0.000000
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB    ZA    FRAG    MASS        X           Y           Z
+   0 B   5.0000    0    10.810    3.090060   -0.000000    0.000000
+   1 B   5.0000    0    10.810    1.545030    2.676070   -0.000000
+   2 B   5.0000    0    10.810   -1.545030    2.676070   -0.000000
+   3 B   5.0000    0    10.810   -3.090060    0.000000    0.000000
+   4 B   5.0000    0    10.810   -1.545030   -2.676070    0.000000
+   5 B   5.0000    0    10.810    1.545030   -2.676070   -0.000000
+
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.6.1 (unknown) compiled by 'builduser@buildhost' on 2023-08-07
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/04/19 at 21:40:49.884     
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /usr/bin/xtb ring6_d1.70_m1_XTB.xyz --grad -c 0 -u 0 -P 1 --namespace ring6_d1.70_m1 --input ring6_d1.70_m1_XTB.input.tmp --acc 0.200000
+          calculation namespace      : ring6_d1.70_m1
+          coordinate file            : ring6_d1.70_m1_XTB.xyz
+          omp threads                :                     1
+
+   ID    Z sym.   atoms
+    1    5 B      1-6
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+q/qsh data taken from xtbrestart
+CAMM data taken from xtbrestart
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  24          :
+          :  # atomic orbitals                  24          :
+          :  # shells                           12          :
+          :  # electrons                        18          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                       true          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    0.2000000          :
+          :  -> integral cutoff          0.3198970E+02      :
+          :  -> integral neglect         0.2000000E-08      :
+          :  -> SCF convergence          0.2000000E-06 Eh   :
+          :  -> wf. convergence          0.2000000E-04 e    :
+          :  Broyden damping             0.4000000          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1     -7.0354976 -0.703550E+01  0.837E-01    0.00       0.0  T
+   2     -7.0355028 -0.522541E-05  0.515E-01    0.00       1.0  T
+   3     -7.0355049 -0.200912E-05  0.274E-02    0.00       1.5  T
+   4     -7.0353753  0.129540E-03  0.227E-01    0.00       1.0  T
+   5     -7.0355052 -0.129847E-03  0.306E-03    0.00      13.4  T
+   6     -7.0355050  0.137007E-06  0.415E-03    0.00       9.8  T
+   7     -7.0355052 -0.145701E-06  0.221E-03    0.00      18.4  T
+   8     -7.0355052 -0.174380E-07  0.130E-04    0.00     314.0  T
+   9     -7.0355052 -0.306741E-10  0.307E-05    0.00    1329.5  T
+
+   *** convergence criteria satisfied after 9 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.4028572             -10.9623
+       ...           ...                  ...                  ...
+         3        2.0000           -0.3724432             -10.1347
+         4        2.0000           -0.3301742              -8.9845
+         5        2.0000           -0.3301742              -8.9845
+         6        2.0000           -0.2981757              -8.1138
+         7        2.0000           -0.2853943              -7.7660
+         8        2.0000           -0.2663192              -7.2469
+         9        1.0000           -0.2331230              -6.3436 (HOMO)
+        10        1.0000           -0.2331230              -6.3436 (LUMO)
+        11                         -0.2098918              -5.7114
+        12                         -0.2098918              -5.7114
+        13                         -0.1572973              -4.2803
+        14                         -0.1289929              -3.5101
+       ...                                ...                  ...
+        24                          0.7665547              20.8590
+      -------------------------------------------------------------
+                  HL-Gap            0.0000000 Eh            0.0000 eV
+             Fermi-level           -0.2331230 Eh           -6.3436 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  0.005 sec
+ SCC setup                      ...        0 min,  0.000 sec (  3.387%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.671%)
+ classical contributions        ...        0 min,  0.000 sec (  0.649%)
+ integral evaluation            ...        0 min,  0.001 sec ( 13.749%)
+ iterations                     ...        0 min,  0.003 sec ( 48.402%)
+ molecular gradient             ...        0 min,  0.001 sec ( 27.095%)
+ printout                       ...        0 min,  0.000 sec (  2.660%)
+
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         ::                     SUMMARY                     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         :: total energy              -6.977831098566 Eh    ::
+         :: gradient norm              0.136346870812 Eh/a0 ::
+         :: HOMO-LUMO gap              0.000000396176 eV    ::
+         ::.................................................::
+         :: SCC energy                -7.035505190612 Eh    ::
+         :: -> isotropic ES            0.047477551090 Eh    ::
+         :: -> anisotropic ES          0.005251810720 Eh    ::
+         :: -> anisotropic XC         -0.025172647577 Eh    ::
+         :: -> dispersion             -0.005065892823 Eh    ::
+         :: repulsion energy           0.057673629589 Eh    ::
+         :: add. restraining           0.000000000000 Eh    ::
+         :: total charge              -0.000000000096 e     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Property printout bound to 'properties.out'
+
+           -------------------------------------------------
+          | TOTAL ENERGY               -6.977831098566 Eh   |
+          | GRADIENT NORM               0.136346870812 Eh/α |
+          | HOMO-LUMO GAP               0.000000396176 eV   |
+           -------------------------------------------------
+
+------------------------------------------------------------------------
+ * finished run on 2026/04/19 at 21:40:49.903     
+------------------------------------------------------------------------
+ total:
+ * wall-time:     0 d,  0 h,  0 min,  0.019 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.017 sec
+ * ratio c/w:     0.936 speedup
+ SCF:
+ * wall-time:     0 d,  0 h,  0 min,  0.006 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.005 sec
+ * ratio c/w:     0.937 speedup
+
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY        -6.977831098570
+-------------------------   --------------------
+
+
+-------------
+DIPOLE MOMENT
+-------------
+                                X             Y             Z
+Total Dipole Moment    :     -0.00000      -0.00000      -0.00000
+                        -----------------------------------------
+Magnitude (a.u.)       :      0.00000
+Magnitude (Debye)      :      0.00000
+
+
+------------------
+CARTESIAN GRADIENT
+------------------
+
+   1   B   :    0.055663402    0.000000054    0.000000000
+   2   B   :    0.027831606    0.048205920   -0.000000000
+   3   B   :   -0.027831570    0.048205965   -0.000000000
+   4   B   :   -0.055663399   -0.000000054    0.000000000
+   5   B   :   -0.027831607   -0.048205922    0.000000000
+   6   B   :    0.027831570   -0.048205964   -0.000000000
+
+Difference to translation invariance:
+           :    0.0000000000   -0.0000000000   -0.0000000000
+
+Difference to rotation invariance:
+           :    0.0000000000   -0.0000000000    0.0000000045
+
+Norm of the Cartesian gradient     ...    0.1363468708
+RMS gradient                       ...    0.0321372656
+MAX gradient                       ...    0.0556634015
+------------------------------------------------------------------------------
+                         ORCA GEOMETRY RELAXATION STEP
+------------------------------------------------------------------------------
+
+Reading the OPT-File                    .... done
+Getting information on internals        .... done
+Copying old internal coords+grads       .... done
+Making the new internal coordinates     .... (2022 redundants) done
+Validating the new internal coordinates .... (2022 redundants) done
+Calculating the B-matrix                .... done
+Calculating the G,G- and P matrices     .... done
+Transforming gradient to internals      .... done
+Projecting the internal gradient        .... done
+Number of atoms                         ....   6
+Number of internal coordinates          ....  18
+Current Energy                          ....    -6.977831099 Eh
+Current gradient norm                   ....     0.136346871 Eh/bohr
+Maximum allowed component of the step   ....  0.300
+Current trust radius                    ....  0.300
+Updating the Hessian (BFGS)             .... done
+Forming the augmented Hessian           .... done
+Diagonalizing the augmented Hessian     .... done
+Last element of RFO vector              ....  0.850579356
+Lowest eigenvalues of augmented Hessian:
+ -0.084292609  0.010000000  0.010000000  0.010000000  0.220546847
+Length of the computed step             ....  0.618221809
+Warning: the length of the step is outside the trust region - taking restricted step instead
+The input lambda is                     ....     0.009000
+   iter:   5  x=   -0.314767  g=    0.495886 f(x)=     0.014552
+The output lambda is                    ....    -0.318235 (9 iterations)
+The final length of the internal step   ....  0.300000000
+Converting the step to Cartesian space:
+ Initial RMS(Int)=    0.0707106781
+Transforming coordinates:
+ Iter   0:  RMS(Cart)=    0.0707106781 RMS(Int)=    0.0707106781
+done
+Storing new coordinates                 .... done
+The predicted energy change is          ....    -0.034772621
+Previously predicted energy change      ....    -0.041088784
+Actually observed energy change         ....    -0.047488608
+Ratio of predicted to observed change   ....     1.155755981
+New trust radius                        ....     0.450000000
+
+                                .--------------------.
+          ----------------------|Geometry convergence|-------------------------
+          Item                value                   Tolerance       Converged
+          ---------------------------------------------------------------------
+          Energy change      -0.0474886077            0.0000010000      NO
+          RMS gradient        0.0321372656            0.0000300000      NO
+          MAX gradient        0.0556634541            0.0001000000      NO
+          RMS step            0.0707106781            0.0006000000      NO
+          MAX step            0.1224747109            0.0010000000      NO
+          -------------------------------------------------------------------------
+          ........................................................
+          Max(Bonds)      0.0648      Max(Angles)    0.00
+          Max(Dihed)        0.00      Max(Improp)    0.00
+          ---------------------------------------------------------------------
+
+The optimization has not yet converged - more geometry cycles are needed
+
+
+    ---------------------------------------------------------------------------
+                         Redundant Internal Coordinates
+                            (Angstroem and degrees)
+
+        Definition                    Value    dE/dq     Step     New-Value
+    ----------------------------------------------------------------------------
+     1. B(B   1,B   0)                1.6352  0.055663 -0.0648    1.5704   
+     2. B(B   2,B   1)                1.6352  0.055663 -0.0648    1.5704   
+     3. B(B   3,B   2)                1.6352  0.055663 -0.0648    1.5704   
+     4. B(B   4,B   3)                1.6352  0.055663 -0.0648    1.5704   
+     5. B(B   5,B   4)                1.6352  0.055663 -0.0648    1.5704   
+     6. B(B   5,B   0)                1.6352  0.055663 -0.0648    1.5704   
+     7. A(B   1,B   0,B   5)          120.00  0.000000   -0.00    120.00   
+     8. A(B   0,B   1,B   2)          120.00 -0.000000    0.00    120.00   
+     9. A(B   1,B   2,B   3)          120.00 -0.000000    0.00    120.00   
+    10. A(B   2,B   3,B   4)          120.00  0.000000   -0.00    120.00   
+    11. A(B   3,B   4,B   5)          120.00 -0.000000    0.00    120.00   
+    12. A(B   0,B   5,B   4)          120.00 -0.000000    0.00    120.00   
+    13. D(B   2,B   1,B   0,B   5)      0.00  0.000000   -0.00      0.00   
+    14. D(B   3,B   2,B   1,B   0)     -0.00 -0.000000    0.00      0.00   
+    15. D(B   4,B   3,B   2,B   1)     -0.00 -0.000000    0.00     -0.00   
+    16. D(B   5,B   4,B   3,B   2)     -0.00  0.000000   -0.00     -0.00   
+    17. D(B   0,B   5,B   4,B   3)      0.00  0.000000   -0.00      0.00   
+    18. D(B   4,B   5,B   0,B   1)     -0.00 -0.000000    0.00     -0.00   
+    ----------------------------------------------------------------------------
+
+Geometry step timings:
+Preparation and reading OPT file:      0.000 s ( 0.727 %)
+Internal coordinates            :      0.000 s ( 0.633 %)
+B/P matrices and projection     :      0.000 s ( 4.804 %)
+Hessian update/contruction      :      0.000 s ( 5.953 %)
+Making the step                 :      0.000 s ( 3.656 %)
+Converting the step to Cartesian:      0.000 s ( 0.609 %)
+Storing new data                :      0.000 s ( 0.820 %)
+Checking convergence            :      0.000 s ( 1.406 %)
+Final printing                  :      0.003 s (81.369 %)
+Total time                      :      0.004 s
+
+Time for energy+gradient        :      0.041 s
+Time for complete geometry iter :      0.047 s
+
+         *************************************************************
+         *                GEOMETRY OPTIMIZATION CYCLE   3            *
+         *************************************************************
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  B     1.570379   -0.000000    0.000000
+  B     0.785189    1.359988   -0.000000
+  B    -0.785189    1.359988   -0.000000
+  B    -1.570379    0.000000    0.000000
+  B    -0.785189   -1.359988    0.000000
+  B     0.785189   -1.359988   -0.000000
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB    ZA    FRAG    MASS        X           Y           Z
+   0 B   5.0000    0    10.810    2.967586   -0.000000    0.000000
+   1 B   5.0000    0    10.810    1.483793    2.570004   -0.000000
+   2 B   5.0000    0    10.810   -1.483793    2.570004   -0.000000
+   3 B   5.0000    0    10.810   -2.967586    0.000000    0.000000
+   4 B   5.0000    0    10.810   -1.483793   -2.570004    0.000000
+   5 B   5.0000    0    10.810    1.483793   -2.570004   -0.000000
+
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.6.1 (unknown) compiled by 'builduser@buildhost' on 2023-08-07
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/04/19 at 21:40:49.932     
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /usr/bin/xtb ring6_d1.70_m1_XTB.xyz --grad -c 0 -u 0 -P 1 --namespace ring6_d1.70_m1 --input ring6_d1.70_m1_XTB.input.tmp --acc 0.200000
+          calculation namespace      : ring6_d1.70_m1
+          coordinate file            : ring6_d1.70_m1_XTB.xyz
+          omp threads                :                     1
+
+   ID    Z sym.   atoms
+    1    5 B      1-6
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+q/qsh data taken from xtbrestart
+CAMM data taken from xtbrestart
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  24          :
+          :  # atomic orbitals                  24          :
+          :  # shells                           12          :
+          :  # electrons                        18          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                       true          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    0.2000000          :
+          :  -> integral cutoff          0.3198970E+02      :
+          :  -> integral neglect         0.2000000E-08      :
+          :  -> SCF convergence          0.2000000E-06 Eh   :
+          :  -> wf. convergence          0.2000000E-04 e    :
+          :  Broyden damping             0.4000000          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1     -7.1030968 -0.710310E+01  0.925E-01    0.00       0.0  T
+   2     -7.1031022 -0.541180E-05  0.568E-01    0.00       1.0  T
+   3     -7.1031042 -0.195594E-05  0.286E-02    0.00       1.4  T
+   4     -7.1029709  0.133262E-03  0.241E-01    0.00       1.0  T
+   5     -7.1031047 -0.133751E-03  0.310E-03    0.00      13.2  T
+   6     -7.1031045  0.149429E-06  0.488E-03    0.00       8.4  T
+   7     -7.1031047 -0.146372E-06  0.281E-03    0.00      14.5  T
+   8     -7.1031047 -0.274009E-07  0.395E-04    0.00     103.2  T
+   9     -7.1031047 -0.149288E-08  0.836E-05    0.00     488.1  T
+  10     -7.1031047 -0.207203E-10  0.270E-05    0.00    1514.6  T
+
+   *** convergence criteria satisfied after 10 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.4072682             -11.0823
+       ...           ...                  ...                  ...
+         3        2.0000           -0.3746681             -10.1952
+         4        2.0000           -0.3306503              -8.9975
+         5        2.0000           -0.3306503              -8.9975
+         6        2.0000           -0.2961069              -8.0575
+         7        2.0000           -0.2921372              -7.9495
+         8        2.0000           -0.2698945              -7.3442
+         9        1.0000           -0.2349168              -6.3924 (HOMO)
+        10        1.0000           -0.2349168              -6.3924 (LUMO)
+        11                         -0.2068761              -5.6294
+        12                         -0.2068761              -5.6294
+        13                         -0.1447711              -3.9394
+        14                         -0.1138378              -3.0977
+       ...                                ...                  ...
+        24                          1.0247881              27.8859
+      -------------------------------------------------------------
+                  HL-Gap            0.0000000 Eh            0.0000 eV
+             Fermi-level           -0.2349168 Eh           -6.3924 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  0.006 sec
+ SCC setup                      ...        0 min,  0.000 sec (  2.261%)
+ Dispersion                     ...        0 min,  0.000 sec (  3.282%)
+ classical contributions        ...        0 min,  0.000 sec (  0.487%)
+ integral evaluation            ...        0 min,  0.001 sec ( 15.924%)
+ iterations                     ...        0 min,  0.003 sec ( 47.853%)
+ molecular gradient             ...        0 min,  0.002 sec ( 27.205%)
+ printout                       ...        0 min,  0.000 sec (  2.585%)
+
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         ::                     SUMMARY                     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         :: total energy              -7.009925638170 Eh    ::
+         :: gradient norm              0.073100269580 Eh/a0 ::
+         :: HOMO-LUMO gap              0.000000377844 eV    ::
+         ::.................................................::
+         :: SCC energy                -7.103104681828 Eh    ::
+         :: -> isotropic ES            0.047329918396 Eh    ::
+         :: -> anisotropic ES          0.004134244491 Eh    ::
+         :: -> anisotropic XC         -0.023217830670 Eh    ::
+         :: -> dispersion             -0.005104645148 Eh    ::
+         :: repulsion energy           0.093178696202 Eh    ::
+         :: add. restraining           0.000000000000 Eh    ::
+         :: total charge              -0.000000000001 e     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Property printout bound to 'properties.out'
+
+           -------------------------------------------------
+          | TOTAL ENERGY               -7.009925638170 Eh   |
+          | GRADIENT NORM               0.073100269580 Eh/α |
+          | HOMO-LUMO GAP               0.000000377844 eV   |
+           -------------------------------------------------
+
+------------------------------------------------------------------------
+ * finished run on 2026/04/19 at 21:40:49.952     
+------------------------------------------------------------------------
+ total:
+ * wall-time:     0 d,  0 h,  0 min,  0.020 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.018 sec
+ * ratio c/w:     0.890 speedup
+ SCF:
+ * wall-time:     0 d,  0 h,  0 min,  0.006 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.006 sec
+ * ratio c/w:     0.992 speedup
+
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY        -7.009925638170
+-------------------------   --------------------
+
+
+-------------
+DIPOLE MOMENT
+-------------
+                                X             Y             Z
+Total Dipole Moment    :      0.00000      -0.00000      -0.00000
+                        -----------------------------------------
+Magnitude (a.u.)       :      0.00000
+Magnitude (Debye)      :      0.00000
+
+
+------------------
+CARTESIAN GRADIENT
+------------------
+
+   1   B   :    0.029843049   -0.000000084    0.000000000
+   2   B   :    0.014921481    0.025844907   -0.000000000
+   3   B   :   -0.014921531    0.025844837   -0.000000000
+   4   B   :   -0.029843050    0.000000077   -0.000000000
+   5   B   :   -0.014921475   -0.025844908    0.000000000
+   6   B   :    0.014921525   -0.025844829   -0.000000000
+
+Difference to translation invariance:
+           :   -0.0000000000   -0.0000000000   -0.0000000000
+
+Difference to rotation invariance:
+           :    0.0000000000    0.0000000000    0.0000000002
+
+Norm of the Cartesian gradient     ...    0.0731002696
+RMS gradient                       ...    0.0172298988
+MAX gradient                       ...    0.0298430499
+------------------------------------------------------------------------------
+                         ORCA GEOMETRY RELAXATION STEP
+------------------------------------------------------------------------------
+
+Reading the OPT-File                    .... done
+Getting information on internals        .... done
+Copying old internal coords+grads       .... done
+Making the new internal coordinates     .... (2022 redundants) done
+Validating the new internal coordinates .... (2022 redundants) done
+Calculating the B-matrix                .... done
+Calculating the G,G- and P matrices     .... done
+Transforming gradient to internals      .... done
+Projecting the internal gradient        .... done
+Number of atoms                         ....   6
+Number of internal coordinates          ....  18
+Current Energy                          ....    -7.009925638 Eh
+Current gradient norm                   ....     0.073100270 Eh/bohr
+Maximum allowed component of the step   ....  0.300
+Current trust radius                    ....  0.450
+Updating the Hessian (BFGS)             .... done
+Forming the augmented Hessian           .... done
+Diagonalizing the augmented Hessian     .... done
+Last element of RFO vector              ....  0.954395528
+Lowest eigenvalues of augmented Hessian:
+ -0.022866544  0.010000000  0.010000000  0.010000000  0.233688548
+Length of the computed step             ....  0.312810663
+The final length of the internal step   ....  0.312810663
+Converting the step to Cartesian space:
+ Initial RMS(Int)=    0.0737301803
+Transforming coordinates:
+ Iter   0:  RMS(Cart)=    0.0737301803 RMS(Int)=    0.0737301803
+done
+Storing new coordinates                 .... done
+The predicted energy change is          ....    -0.012552023
+Previously predicted energy change      ....    -0.034772621
+Actually observed energy change         ....    -0.032094540
+Ratio of predicted to observed change   ....     0.922983057
+New trust radius                        ....     0.675000000
+
+                                .--------------------.
+          ----------------------|Geometry convergence|-------------------------
+          Item                value                   Tolerance       Converged
+          ---------------------------------------------------------------------
+          Energy change      -0.0320945396            0.0000010000      NO
+          RMS gradient        0.0172298988            0.0000300000      NO
+          MAX gradient        0.0298431243            0.0001000000      NO
+          RMS step            0.0737301803            0.0006000000      NO
+          MAX step            0.1277048320            0.0010000000      NO
+          -------------------------------------------------------------------------
+          ........................................................
+          Max(Bonds)      0.0676      Max(Angles)    0.00
+          Max(Dihed)        0.00      Max(Improp)    0.00
+          ---------------------------------------------------------------------
+
+The optimization has not yet converged - more geometry cycles are needed
+
+
+    ---------------------------------------------------------------------------
+                         Redundant Internal Coordinates
+                            (Angstroem and degrees)
+
+        Definition                    Value    dE/dq     Step     New-Value
+    ----------------------------------------------------------------------------
+     1. B(B   1,B   0)                1.5704  0.029843 -0.0676    1.5028   
+     2. B(B   2,B   1)                1.5704  0.029843 -0.0676    1.5028   
+     3. B(B   3,B   2)                1.5704  0.029843 -0.0676    1.5028   
+     4. B(B   4,B   3)                1.5704  0.029843 -0.0676    1.5028   
+     5. B(B   5,B   4)                1.5704  0.029843 -0.0676    1.5028   
+     6. B(B   5,B   0)                1.5704  0.029843 -0.0676    1.5028   
+     7. A(B   1,B   0,B   5)          120.00  0.000000   -0.00    120.00   
+     8. A(B   0,B   1,B   2)          120.00 -0.000000    0.00    120.00   
+     9. A(B   1,B   2,B   3)          120.00 -0.000000    0.00    120.00   
+    10. A(B   2,B   3,B   4)          120.00  0.000000   -0.00    120.00   
+    11. A(B   3,B   4,B   5)          120.00 -0.000000    0.00    120.00   
+    12. A(B   0,B   5,B   4)          120.00 -0.000000    0.00    120.00   
+    13. D(B   2,B   1,B   0,B   5)      0.00  0.000000   -0.00     -0.00   
+    14. D(B   3,B   2,B   1,B   0)      0.00  0.000000   -0.00     -0.00   
+    15. D(B   4,B   3,B   2,B   1)     -0.00 -0.000000    0.00      0.00   
+    16. D(B   5,B   4,B   3,B   2)     -0.00 -0.000000    0.00      0.00   
+    17. D(B   0,B   5,B   4,B   3)      0.00  0.000000   -0.00     -0.00   
+    18. D(B   4,B   5,B   0,B   1)     -0.00 -0.000000    0.00      0.00   
+    ----------------------------------------------------------------------------
+
+Geometry step timings:
+Preparation and reading OPT file:      0.000 s ( 7.684 %)
+Internal coordinates            :      0.000 s ( 1.713 %)
+B/P matrices and projection     :      0.000 s (10.644 %)
+Hessian update/contruction      :      0.001 s (37.124 %)
+Making the step                 :      0.000 s ( 6.750 %)
+Converting the step to Cartesian:      0.000 s ( 2.077 %)
+Storing new data                :      0.000 s ( 2.648 %)
+Checking convergence            :      0.000 s ( 2.960 %)
+Final printing                  :      0.001 s (28.349 %)
+Total time                      :      0.002 s
+
+Time for energy+gradient        :      0.034 s
+Time for complete geometry iter :      0.038 s
+
+         *************************************************************
+         *                GEOMETRY OPTIMIZATION CYCLE   4            *
+         *************************************************************
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  B     1.502801    0.000000   -0.000000
+  B     0.751400    1.301463    0.000000
+  B    -0.751400    1.301463    0.000000
+  B    -1.502801   -0.000000   -0.000000
+  B    -0.751400   -1.301463   -0.000000
+  B     0.751400   -1.301463    0.000000
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB    ZA    FRAG    MASS        X           Y           Z
+   0 B   5.0000    0    10.810    2.839881    0.000000   -0.000000
+   1 B   5.0000    0    10.810    1.419941    2.459409    0.000000
+   2 B   5.0000    0    10.810   -1.419941    2.459409    0.000000
+   3 B   5.0000    0    10.810   -2.839881   -0.000000   -0.000000
+   4 B   5.0000    0    10.810   -1.419941   -2.459409   -0.000000
+   5 B   5.0000    0    10.810    1.419941   -2.459409    0.000000
+
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.6.1 (unknown) compiled by 'builduser@buildhost' on 2023-08-07
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/04/19 at 21:40:49.971     
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /usr/bin/xtb ring6_d1.70_m1_XTB.xyz --grad -c 0 -u 0 -P 1 --namespace ring6_d1.70_m1 --input ring6_d1.70_m1_XTB.input.tmp --acc 0.200000
+          calculation namespace      : ring6_d1.70_m1
+          coordinate file            : ring6_d1.70_m1_XTB.xyz
+          omp threads                :                     1
+
+   ID    Z sym.   atoms
+    1    5 B      1-6
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+q/qsh data taken from xtbrestart
+CAMM data taken from xtbrestart
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  24          :
+          :  # atomic orbitals                  24          :
+          :  # shells                           12          :
+          :  # electrons                        18          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                       true          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    0.2000000          :
+          :  -> integral cutoff          0.3198970E+02      :
+          :  -> integral neglect         0.2000000E-08      :
+          :  -> SCF convergence          0.2000000E-06 Eh   :
+          :  -> wf. convergence          0.2000000E-04 e    :
+          :  Broyden damping             0.4000000          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1     -7.1704968 -0.717050E+01  0.105E+00    0.00       0.0  T
+   2     -7.1705032 -0.635335E-05  0.645E-01    0.00       1.0  T
+   3     -7.1705052 -0.207001E-05  0.326E-02    0.00       1.3  T
+   4     -7.1703716  0.133645E-03  0.247E-01    0.00       1.0  T
+   5     -7.1705061 -0.134467E-03  0.361E-03    0.00      11.3  T
+   6     -7.1705053  0.709908E-06  0.753E-03    0.00       5.4  T
+   7     -7.1705061 -0.773536E-06  0.692E-04    0.00      59.0  T
+   8     -7.1705061 -0.859766E-09  0.266E-04    0.00     153.7  T
+   9     -7.1705061 -0.142574E-09  0.365E-05    0.00    1117.7  T
+  10     -7.1705061  0.610179E-12  0.144E-05    0.00    2831.9  T
+
+   *** convergence criteria satisfied after 10 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.4114525             -11.1962
+       ...           ...                  ...                  ...
+         3        2.0000           -0.3764946             -10.2449
+         4        2.0000           -0.3305033              -8.9935
+         5        2.0000           -0.3305033              -8.9935
+         6        2.0000           -0.2991533              -8.1404
+         7        2.0000           -0.2926131              -7.9624
+         8        2.0000           -0.2734283              -7.4404
+         9        1.0000           -0.2363604              -6.4317 (HOMO)
+        10        1.0000           -0.2363604              -6.4317 (LUMO)
+        11                         -0.2024935              -5.5101
+        12                         -0.2024935              -5.5101
+        13                         -0.1299012              -3.5348
+        14                         -0.0949032              -2.5824
+       ...                                ...                  ...
+        24                          1.3984395              38.0535
+      -------------------------------------------------------------
+                  HL-Gap            0.0000000 Eh            0.0000 eV
+             Fermi-level           -0.2363604 Eh           -6.4317 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  0.006 sec
+ SCC setup                      ...        0 min,  0.000 sec (  2.027%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.594%)
+ classical contributions        ...        0 min,  0.000 sec (  0.494%)
+ integral evaluation            ...        0 min,  0.001 sec ( 16.491%)
+ iterations                     ...        0 min,  0.003 sec ( 48.932%)
+ molecular gradient             ...        0 min,  0.002 sec ( 27.469%)
+ printout                       ...        0 min,  0.000 sec (  3.615%)
+
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         ::                     SUMMARY                     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         :: total energy              -7.018030024990 Eh    ::
+         :: gradient norm              0.028689079580 Eh/a0 ::
+         :: HOMO-LUMO gap              0.000000272441 eV    ::
+         ::.................................................::
+         :: SCC energy                -7.170506122945 Eh    ::
+         :: -> isotropic ES            0.046984217258 Eh    ::
+         :: -> anisotropic ES          0.002971662513 Eh    ::
+         :: -> anisotropic XC         -0.021151095416 Eh    ::
+         :: -> dispersion             -0.005138073975 Eh    ::
+         :: repulsion energy           0.152475843114 Eh    ::
+         :: add. restraining           0.000000000000 Eh    ::
+         :: total charge               0.000000000000 e     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Property printout bound to 'properties.out'
+
+           -------------------------------------------------
+          | TOTAL ENERGY               -7.018030024990 Eh   |
+          | GRADIENT NORM               0.028689079580 Eh/α |
+          | HOMO-LUMO GAP               0.000000272441 eV   |
+           -------------------------------------------------
+
+------------------------------------------------------------------------
+ * finished run on 2026/04/19 at 21:40:49.988     
+------------------------------------------------------------------------
+ total:
+ * wall-time:     0 d,  0 h,  0 min,  0.017 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.017 sec
+ * ratio c/w:     0.997 speedup
+ SCF:
+ * wall-time:     0 d,  0 h,  0 min,  0.006 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.006 sec
+ * ratio c/w:     0.992 speedup
+
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY        -7.018030024990
+-------------------------   --------------------
+
+
+-------------
+DIPOLE MOMENT
+-------------
+                                X             Y             Z
+Total Dipole Moment    :     -0.00000      -0.00000       0.00000
+                        -----------------------------------------
+Magnitude (a.u.)       :      0.00000
+Magnitude (Debye)      :      0.00000
+
+
+------------------
+CARTESIAN GRADIENT
+------------------
+
+   1   B   :   -0.011712331    0.000000145   -0.000000000
+   2   B   :   -0.005855976   -0.010143224    0.000000000
+   3   B   :    0.005856044   -0.010143075    0.000000000
+   4   B   :    0.011712354   -0.000000145   -0.000000000
+   5   B   :    0.005855964    0.010143228   -0.000000000
+   6   B   :   -0.005856055    0.010143072    0.000000000
+
+Difference to translation invariance:
+           :    0.0000000000    0.0000000000    0.0000000000
+
+Difference to rotation invariance:
+           :    0.0000000000    0.0000000000    0.0000000000
+
+Norm of the Cartesian gradient     ...    0.0286890796
+RMS gradient                       ...    0.0067620809
+MAX gradient                       ...    0.0117123541
+------------------------------------------------------------------------------
+                         ORCA GEOMETRY RELAXATION STEP
+------------------------------------------------------------------------------
+
+Reading the OPT-File                    .... done
+Getting information on internals        .... done
+Copying old internal coords+grads       .... done
+Making the new internal coordinates     .... (2022 redundants) done
+Validating the new internal coordinates .... (2022 redundants) done
+Calculating the B-matrix                .... done
+Calculating the G,G- and P matrices     .... done
+Transforming gradient to internals      .... done
+Projecting the internal gradient        .... done
+Number of atoms                         ....   6
+Number of internal coordinates          ....  18
+Current Energy                          ....    -7.018030025 Eh
+Current gradient norm                   ....     0.028689080 Eh/bohr
+Maximum allowed component of the step   ....  0.300
+Current trust radius                    ....  0.675
+Updating the Hessian (BFGS)             .... done
+Forming the augmented Hessian           .... done
+Diagonalizing the augmented Hessian     .... done
+Last element of RFO vector              ....  0.996194577
+Lowest eigenvalues of augmented Hessian:
+ -0.002510009  0.010000000  0.010000000  0.010000000  0.268403528
+Length of the computed step             ....  0.087490062
+The final length of the internal step   ....  0.087490062
+Converting the step to Cartesian space:
+ Initial RMS(Int)=    0.0206216055
+Transforming coordinates:
+ Iter   0:  RMS(Cart)=    0.0206216055 RMS(Int)=    0.0206216055
+done
+Storing new coordinates                 .... done
+The predicted energy change is          ....    -0.001264611
+Previously predicted energy change      ....    -0.012552023
+Actually observed energy change         ....    -0.008104387
+Ratio of predicted to observed change   ....     0.645663776
+New trust radius                        ....     0.675000000
+
+                                .--------------------.
+          ----------------------|Geometry convergence|-------------------------
+          Item                value                   Tolerance       Converged
+          ---------------------------------------------------------------------
+          Energy change      -0.0081043868            0.0000010000      NO
+          RMS gradient        0.0067620809            0.0000300000      NO
+          MAX gradient        0.0117123998            0.0001000000      NO
+          RMS step            0.0206216055            0.0006000000      NO
+          MAX step            0.0357180670            0.0010000000      NO
+          -------------------------------------------------------------------------
+          ........................................................
+          Max(Bonds)      0.0189      Max(Angles)    0.00
+          Max(Dihed)        0.00      Max(Improp)    0.00
+          ---------------------------------------------------------------------
+
+The optimization has not yet converged - more geometry cycles are needed
+
+
+    ---------------------------------------------------------------------------
+                         Redundant Internal Coordinates
+                            (Angstroem and degrees)
+
+        Definition                    Value    dE/dq     Step     New-Value
+    ----------------------------------------------------------------------------
+     1. B(B   1,B   0)                1.5028 -0.011712  0.0189    1.5217   
+     2. B(B   2,B   1)                1.5028 -0.011712  0.0189    1.5217   
+     3. B(B   3,B   2)                1.5028 -0.011712  0.0189    1.5217   
+     4. B(B   4,B   3)                1.5028 -0.011712  0.0189    1.5217   
+     5. B(B   5,B   4)                1.5028 -0.011712  0.0189    1.5217   
+     6. B(B   5,B   0)                1.5028 -0.011712  0.0189    1.5217   
+     7. A(B   1,B   0,B   5)          120.00  0.000000   -0.00    120.00   
+     8. A(B   0,B   1,B   2)          120.00 -0.000000    0.00    120.00   
+     9. A(B   1,B   2,B   3)          120.00 -0.000000    0.00    120.00   
+    10. A(B   2,B   3,B   4)          120.00  0.000000   -0.00    120.00   
+    11. A(B   3,B   4,B   5)          120.00 -0.000000    0.00    120.00   
+    12. A(B   0,B   5,B   4)          120.00 -0.000000    0.00    120.00   
+    13. D(B   2,B   1,B   0,B   5)     -0.00 -0.000000    0.00      0.00   
+    14. D(B   3,B   2,B   1,B   0)     -0.00 -0.000000    0.00      0.00   
+    15. D(B   4,B   3,B   2,B   1)      0.00  0.000000   -0.00     -0.00   
+    16. D(B   5,B   4,B   3,B   2)      0.00  0.000000   -0.00      0.00   
+    17. D(B   0,B   5,B   4,B   3)     -0.00 -0.000000    0.00      0.00   
+    18. D(B   4,B   5,B   0,B   1)      0.00  0.000000   -0.00     -0.00   
+    ----------------------------------------------------------------------------
+
+Geometry step timings:
+Preparation and reading OPT file:      0.000 s ( 2.736 %)
+Internal coordinates            :      0.000 s ( 2.736 %)
+B/P matrices and projection     :      0.000 s (18.325 %)
+Hessian update/contruction      :      0.000 s (31.426 %)
+Making the step                 :      0.000 s (12.604 %)
+Converting the step to Cartesian:      0.000 s ( 2.736 %)
+Storing new data                :      0.000 s ( 3.897 %)
+Checking convergence            :      0.000 s ( 4.975 %)
+Final printing                  :      0.000 s (20.564 %)
+Total time                      :      0.001 s
+
+Time for energy+gradient        :      0.032 s
+Time for complete geometry iter :      0.035 s
+
+         *************************************************************
+         *                GEOMETRY OPTIMIZATION CYCLE   5            *
+         *************************************************************
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  B     1.521702   -0.000000    0.000000
+  B     0.760851    1.317832    0.000000
+  B    -0.760851    1.317832   -0.000000
+  B    -1.521702    0.000000    0.000000
+  B    -0.760851   -1.317832    0.000000
+  B     0.760851   -1.317832   -0.000000
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB    ZA    FRAG    MASS        X           Y           Z
+   0 B   5.0000    0    10.810    2.875599   -0.000000    0.000000
+   1 B   5.0000    0    10.810    1.437799    2.490341    0.000000
+   2 B   5.0000    0    10.810   -1.437799    2.490341   -0.000000
+   3 B   5.0000    0    10.810   -2.875599    0.000000    0.000000
+   4 B   5.0000    0    10.810   -1.437799   -2.490341    0.000000
+   5 B   5.0000    0    10.810    1.437800   -2.490341   -0.000000
+
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.6.1 (unknown) compiled by 'builduser@buildhost' on 2023-08-07
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/04/19 at 21:40:50.003     
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /usr/bin/xtb ring6_d1.70_m1_XTB.xyz --grad -c 0 -u 0 -P 1 --namespace ring6_d1.70_m1 --input ring6_d1.70_m1_XTB.input.tmp --acc 0.200000
+          calculation namespace      : ring6_d1.70_m1
+          coordinate file            : ring6_d1.70_m1_XTB.xyz
+          omp threads                :                     1
+
+   ID    Z sym.   atoms
+    1    5 B      1-6
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+q/qsh data taken from xtbrestart
+CAMM data taken from xtbrestart
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  24          :
+          :  # atomic orbitals                  24          :
+          :  # shells                           12          :
+          :  # electrons                        18          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                       true          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    0.2000000          :
+          :  -> integral cutoff          0.3198970E+02      :
+          :  -> integral neglect         0.2000000E-08      :
+          :  -> SCF convergence          0.2000000E-06 Eh   :
+          :  -> wf. convergence          0.2000000E-04 e    :
+          :  Broyden damping             0.4000000          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1     -7.1520242 -0.715202E+01  0.302E-01    0.00       0.0  T
+   2     -7.1520248 -0.548250E-06  0.185E-01    0.00       1.0  T
+   3     -7.1520243  0.477482E-06  0.196E-02    0.00       2.1  T
+   4     -7.1520207  0.366044E-05  0.445E-02    0.00       1.0  T
+   5     -7.1520250 -0.438041E-05  0.890E-04    0.00      45.9  T
+   6     -7.1520249  0.105364E-06  0.279E-03    0.00      14.6  T
+   7     -7.1520250 -0.113840E-06  0.235E-04    0.00     173.8  T
+   8     -7.1520250 -0.117622E-09  0.352E-05    0.00    1159.1  T
+   9     -7.1520250 -0.180833E-11  0.109E-05    0.00    3735.2  T
+
+   *** convergence criteria satisfied after 9 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.4103319             -11.1657
+       ...           ...                  ...                  ...
+         3        2.0000           -0.3760403             -10.2326
+         4        2.0000           -0.3306184              -8.9966
+         5        2.0000           -0.3306184              -8.9966
+         6        2.0000           -0.2972025              -8.0873
+         7        2.0000           -0.2937453              -7.9932
+         8        2.0000           -0.2724685              -7.4142
+         9        1.0000           -0.2360125              -6.4222 (HOMO)
+        10        1.0000           -0.2360125              -6.4222 (LUMO)
+        11                         -0.2038703              -5.5476
+        12                         -0.2038703              -5.5476
+        13                         -0.1342669              -3.6536
+        14                         -0.1005682              -2.7366
+       ...                                ...                  ...
+        24                          1.2804501              34.8428
+      -------------------------------------------------------------
+                  HL-Gap            0.0000000 Eh            0.0000 eV
+             Fermi-level           -0.2360125 Eh           -6.4222 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  0.008 sec
+ SCC setup                      ...        0 min,  0.000 sec (  1.742%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.482%)
+ classical contributions        ...        0 min,  0.000 sec (  0.337%)
+ integral evaluation            ...        0 min,  0.001 sec ( 14.450%)
+ iterations                     ...        0 min,  0.003 sec ( 36.040%)
+ molecular gradient             ...        0 min,  0.003 sec ( 43.747%)
+ printout                       ...        0 min,  0.000 sec (  2.855%)
+
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         ::                     SUMMARY                     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         :: total energy              -7.019063483996 Eh    ::
+         :: gradient norm              0.004393524514 Eh/a0 ::
+         :: HOMO-LUMO gap              0.000000137879 eV    ::
+         ::.................................................::
+         :: SCC energy                -7.152025041682 Eh    ::
+         :: -> isotropic ES            0.047099239340 Eh    ::
+         :: -> anisotropic ES          0.003292186638 Eh    ::
+         :: -> anisotropic XC         -0.021726697117 Eh    ::
+         :: -> dispersion             -0.005129791134 Eh    ::
+         :: repulsion energy           0.132961279371 Eh    ::
+         :: add. restraining           0.000000000000 Eh    ::
+         :: total charge              -0.000000000000 e     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Property printout bound to 'properties.out'
+
+           -------------------------------------------------
+          | TOTAL ENERGY               -7.019063483996 Eh   |
+          | GRADIENT NORM               0.004393524514 Eh/α |
+          | HOMO-LUMO GAP               0.000000137879 eV   |
+           -------------------------------------------------
+
+------------------------------------------------------------------------
+ * finished run on 2026/04/19 at 21:40:50.026     
+------------------------------------------------------------------------
+ total:
+ * wall-time:     0 d,  0 h,  0 min,  0.023 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.023 sec
+ * ratio c/w:     0.993 speedup
+ SCF:
+ * wall-time:     0 d,  0 h,  0 min,  0.008 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.008 sec
+ * ratio c/w:     1.000 speedup
+
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY        -7.019063484000
+-------------------------   --------------------
+
+
+-------------
+DIPOLE MOMENT
+-------------
+                                X             Y             Z
+Total Dipole Moment    :     -0.00000      -0.00000       0.00000
+                        -----------------------------------------
+Magnitude (a.u.)       :      0.00000
+Magnitude (Debye)      :      0.00000
+
+
+------------------
+CARTESIAN GRADIENT
+------------------
+
+   1   B   :    0.001793614    0.000000001    0.000000000
+   2   B   :    0.000896875    0.001553333    0.000000000
+   3   B   :   -0.000896870    0.001553325   -0.000000000
+   4   B   :   -0.001793625    0.000000010    0.000000000
+   5   B   :   -0.000896880   -0.001553345    0.000000000
+   6   B   :    0.000896885   -0.001553325   -0.000000000
+
+Difference to translation invariance:
+           :    0.0000000000   -0.0000000000    0.0000000000
+
+Difference to rotation invariance:
+           :   -0.0000000000    0.0000000000    0.0000000172
+
+Norm of the Cartesian gradient     ...    0.0043935245
+RMS gradient                       ...    0.0010355637
+MAX gradient                       ...    0.0017936247
+------------------------------------------------------------------------------
+                         ORCA GEOMETRY RELAXATION STEP
+------------------------------------------------------------------------------
+
+Reading the OPT-File                    .... done
+Getting information on internals        .... done
+Copying old internal coords+grads       .... done
+Making the new internal coordinates     .... (2022 redundants) done
+Validating the new internal coordinates .... (2022 redundants) done
+Calculating the B-matrix                .... done
+Calculating the G,G- and P matrices     .... done
+Transforming gradient to internals      .... done
+Projecting the internal gradient        .... done
+Number of atoms                         ....   6
+Number of internal coordinates          ....  18
+Current Energy                          ....    -7.019063484 Eh
+Current gradient norm                   ....     0.004393525 Eh/bohr
+Maximum allowed component of the step   ....  0.300
+Current trust radius                    ....  0.675
+Updating the Hessian (BFGS)             .... done
+Forming the augmented Hessian           .... done
+Diagonalizing the augmented Hessian     .... done
+Last element of RFO vector              ....  0.999932523
+Lowest eigenvalues of augmented Hessian:
+ -0.000051042  0.010000000  0.010000000  0.010000000  0.268403528
+Length of the computed step             ....  0.011617521
+The final length of the internal step   ....  0.011617521
+Converting the step to Cartesian space:
+ Initial RMS(Int)=    0.0027382760
+Transforming coordinates:
+ Iter   0:  RMS(Cart)=    0.0027382760 RMS(Int)=    0.0027382760
+done
+Storing new coordinates                 .... done
+The predicted energy change is          ....    -0.000025524
+Previously predicted energy change      ....    -0.001264611
+Actually observed energy change         ....    -0.001033459
+Ratio of predicted to observed change   ....     0.817214863
+New trust radius                        ....     0.700000000
+
+                                .--------------------.
+          ----------------------|Geometry convergence|-------------------------
+          Item                value                   Tolerance       Converged
+          ---------------------------------------------------------------------
+          Energy change      -0.0010334590            0.0000010000      NO
+          RMS gradient        0.0010355637            0.0000300000      NO
+          MAX gradient        0.0017936930            0.0001000000      NO
+          RMS step            0.0027382760            0.0006000000      NO
+          MAX step            0.0047429871            0.0010000000      NO
+          -------------------------------------------------------------------------
+          ........................................................
+          Max(Bonds)      0.0025      Max(Angles)    0.00
+          Max(Dihed)        0.00      Max(Improp)    0.00
+          ---------------------------------------------------------------------
+
+The optimization has not yet converged - more geometry cycles are needed
+
+
+    ---------------------------------------------------------------------------
+                         Redundant Internal Coordinates
+                            (Angstroem and degrees)
+
+        Definition                    Value    dE/dq     Step     New-Value
+    ----------------------------------------------------------------------------
+     1. B(B   1,B   0)                1.5217  0.001794 -0.0025    1.5192   
+     2. B(B   2,B   1)                1.5217  0.001794 -0.0025    1.5192   
+     3. B(B   3,B   2)                1.5217  0.001794 -0.0025    1.5192   
+     4. B(B   4,B   3)                1.5217  0.001794 -0.0025    1.5192   
+     5. B(B   5,B   4)                1.5217  0.001794 -0.0025    1.5192   
+     6. B(B   5,B   0)                1.5217  0.001794 -0.0025    1.5192   
+     7. A(B   1,B   0,B   5)          120.00  0.000000   -0.00    120.00   
+     8. A(B   0,B   1,B   2)          120.00 -0.000000    0.00    120.00   
+     9. A(B   1,B   2,B   3)          120.00  0.000000    0.00    120.00   
+    10. A(B   2,B   3,B   4)          120.00  0.000000   -0.00    120.00   
+    11. A(B   3,B   4,B   5)          120.00 -0.000000    0.00    120.00   
+    12. A(B   0,B   5,B   4)          120.00 -0.000000    0.00    120.00   
+    13. D(B   2,B   1,B   0,B   5)      0.00  0.000000   -0.00     -0.00   
+    14. D(B   3,B   2,B   1,B   0)      0.00  0.000000   -0.00     -0.00   
+    15. D(B   4,B   3,B   2,B   1)     -0.00 -0.000000    0.00      0.00   
+    16. D(B   5,B   4,B   3,B   2)      0.00  0.000000   -0.00     -0.00   
+    17. D(B   0,B   5,B   4,B   3)      0.00  0.000000   -0.00     -0.00   
+    18. D(B   4,B   5,B   0,B   1)     -0.00 -0.000000    0.00      0.00   
+    ----------------------------------------------------------------------------
+
+Geometry step timings:
+Preparation and reading OPT file:      0.000 s ( 1.898 %)
+Internal coordinates            :      0.000 s ( 1.471 %)
+B/P matrices and projection     :      0.000 s (21.632 %)
+Hessian update/contruction      :      0.001 s (47.011 %)
+Making the step                 :      0.000 s ( 6.025 %)
+Converting the step to Cartesian:      0.000 s ( 1.945 %)
+Storing new data                :      0.000 s ( 2.751 %)
+Checking convergence            :      0.000 s ( 6.404 %)
+Final printing                  :      0.000 s (10.816 %)
+Total time                      :      0.002 s
+
+Time for energy+gradient        :      0.036 s
+Time for complete geometry iter :      0.041 s
+
+         *************************************************************
+         *                GEOMETRY OPTIMIZATION CYCLE   6            *
+         *************************************************************
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  B     1.519192   -0.000000   -0.000000
+  B     0.759596    1.315658   -0.000000
+  B    -0.759596    1.315658    0.000000
+  B    -1.519192    0.000000   -0.000000
+  B    -0.759596   -1.315658   -0.000000
+  B     0.759596   -1.315658    0.000000
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB    ZA    FRAG    MASS        X           Y           Z
+   0 B   5.0000    0    10.810    2.870856   -0.000000   -0.000000
+   1 B   5.0000    0    10.810    1.435428    2.486234   -0.000000
+   2 B   5.0000    0    10.810   -1.435428    2.486234    0.000000
+   3 B   5.0000    0    10.810   -2.870856    0.000000   -0.000000
+   4 B   5.0000    0    10.810   -1.435428   -2.486234   -0.000000
+   5 B   5.0000    0    10.810    1.435428   -2.486234    0.000000
+
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.6.1 (unknown) compiled by 'builduser@buildhost' on 2023-08-07
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/04/19 at 21:40:50.046     
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /usr/bin/xtb ring6_d1.70_m1_XTB.xyz --grad -c 0 -u 0 -P 1 --namespace ring6_d1.70_m1 --input ring6_d1.70_m1_XTB.input.tmp --acc 0.200000
+          calculation namespace      : ring6_d1.70_m1
+          coordinate file            : ring6_d1.70_m1_XTB.xyz
+          omp threads                :                     1
+
+   ID    Z sym.   atoms
+    1    5 B      1-6
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+q/qsh data taken from xtbrestart
+CAMM data taken from xtbrestart
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  24          :
+          :  # atomic orbitals                  24          :
+          :  # shells                           12          :
+          :  # electrons                        18          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                       true          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    0.2000000          :
+          :  -> integral cutoff          0.3198970E+02      :
+          :  -> integral neglect         0.2000000E-08      :
+          :  -> SCF convergence          0.2000000E-06 Eh   :
+          :  -> wf. convergence          0.2000000E-04 e    :
+          :  Broyden damping             0.4000000          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1     -7.1544968 -0.715450E+01  0.398E-02    0.00       0.0  T
+   2     -7.1544968 -0.933114E-08  0.244E-02    0.00       1.7  T
+   3     -7.1544967  0.603366E-07  0.563E-03    0.00       7.3  T
+   4     -7.1544968 -0.429569E-07  0.338E-03    0.00      12.1  T
+   5     -7.1544968 -0.213080E-07  0.214E-04    0.00     190.7  T
+   6     -7.1544968 -0.328630E-09  0.964E-05    0.00     423.6  T
+   7     -7.1544968  0.133999E-09  0.136E-04    0.00     299.6  T
+
+   *** convergence criteria satisfied after 7 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.4104831             -11.1698
+       ...           ...                  ...                  ...
+         3        2.0000           -0.3761033             -10.2343
+         4        2.0000           -0.3306067              -8.9963
+         5        2.0000           -0.3306066              -8.9963
+         6        2.0000           -0.2974623              -8.0944
+         7        2.0000           -0.2936023              -7.9893
+         8        2.0000           -0.2725974              -7.4178
+         9        1.0000           -0.2360615              -6.4236 (HOMO)
+        10        1.0000           -0.2360615              -6.4236 (LUMO)
+        11                         -0.2036948              -5.5428
+        12                         -0.2036948              -5.5428
+        13                         -0.1336969              -3.6381
+        14                         -0.0998336              -2.7166
+       ...                                ...                  ...
+        24                          1.2954464              35.2509
+      -------------------------------------------------------------
+                  HL-Gap            0.0000000 Eh            0.0000 eV
+             Fermi-level           -0.2360615 Eh           -6.4236 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  0.005 sec
+ SCC setup                      ...        0 min,  0.000 sec (  3.978%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.973%)
+ classical contributions        ...        0 min,  0.000 sec (  0.850%)
+ integral evaluation            ...        0 min,  0.001 sec ( 14.741%)
+ iterations                     ...        0 min,  0.002 sec ( 44.524%)
+ molecular gradient             ...        0 min,  0.002 sec ( 30.731%)
+ printout                       ...        0 min,  0.000 sec (  3.698%)
+
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         ::                     SUMMARY                     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         :: total energy              -7.019090400557 Eh    ::
+         :: gradient norm              0.000229073497 Eh/a0 ::
+         :: HOMO-LUMO gap              0.000000257725 eV    ::
+         ::.................................................::
+         :: SCC energy                -7.154496783239 Eh    ::
+         :: -> isotropic ES            0.047084756263 Eh    ::
+         :: -> anisotropic ES          0.003249324254 Eh    ::
+         :: -> anisotropic XC         -0.021650042706 Eh    ::
+         :: -> dispersion             -0.005130950695 Eh    ::
+         :: repulsion energy           0.135406107585 Eh    ::
+         :: add. restraining           0.000000000000 Eh    ::
+         :: total charge               0.000000000000 e     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Property printout bound to 'properties.out'
+
+           -------------------------------------------------
+          | TOTAL ENERGY               -7.019090400557 Eh   |
+          | GRADIENT NORM               0.000229073497 Eh/α |
+          | HOMO-LUMO GAP               0.000000257725 eV   |
+           -------------------------------------------------
+
+------------------------------------------------------------------------
+ * finished run on 2026/04/19 at 21:40:50.064     
+------------------------------------------------------------------------
+ total:
+ * wall-time:     0 d,  0 h,  0 min,  0.018 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.018 sec
+ * ratio c/w:     0.997 speedup
+ SCF:
+ * wall-time:     0 d,  0 h,  0 min,  0.005 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.005 sec
+ * ratio c/w:     1.000 speedup
+
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY        -7.019090400560
+-------------------------   --------------------
+
+
+-------------
+DIPOLE MOMENT
+-------------
+                                X             Y             Z
+Total Dipole Moment    :      0.00000       0.00000       0.00000
+                        -----------------------------------------
+Magnitude (a.u.)       :      0.00000
+Magnitude (Debye)      :      0.00000
+
+
+------------------
+CARTESIAN GRADIENT
+------------------
+
+   1   B   :    0.000093925   -0.000000212   -0.000000000
+   2   B   :    0.000046819    0.000081298   -0.000000000
+   3   B   :   -0.000047178    0.000080983    0.000000000
+   4   B   :   -0.000093106   -0.000000349   -0.000000000
+   5   B   :   -0.000046715   -0.000080498   -0.000000000
+   6   B   :    0.000046254   -0.000081221    0.000000000
+
+Difference to translation invariance:
+           :    0.0000000000    0.0000000000    0.0000000000
+
+Difference to rotation invariance:
+           :    0.0000000000    0.0000000000   -0.0000004470
+
+Norm of the Cartesian gradient     ...    0.0002290735
+RMS gradient                       ...    0.0000539931
+MAX gradient                       ...    0.0000939253
+------------------------------------------------------------------------------
+                         ORCA GEOMETRY RELAXATION STEP
+------------------------------------------------------------------------------
+
+Reading the OPT-File                    .... done
+Getting information on internals        .... done
+Copying old internal coords+grads       .... done
+Making the new internal coordinates     .... (2022 redundants) done
+Validating the new internal coordinates .... (2022 redundants) done
+Calculating the B-matrix                .... done
+Calculating the G,G- and P matrices     .... done
+Transforming gradient to internals      .... done
+Projecting the internal gradient        .... done
+Number of atoms                         ....   6
+Number of internal coordinates          ....  18
+Current Energy                          ....    -7.019090401 Eh
+Current gradient norm                   ....     0.000229073 Eh/bohr
+Maximum allowed component of the step   ....  0.300
+Current trust radius                    ....  0.700
+Updating the Hessian (BFGS)             .... done
+Forming the augmented Hessian           .... done
+Diagonalizing the augmented Hessian     .... done
+Last element of RFO vector              ....  0.999999796
+Lowest eigenvalues of augmented Hessian:
+ -0.000000146  0.010000000  0.010000000  0.010000000  0.268403528
+Length of the computed step             ....  0.000639045
+The final length of the internal step   ....  0.000639045
+Converting the step to Cartesian space:
+ Initial RMS(Int)=    0.0001506242
+Transforming coordinates:
+ Iter   0:  RMS(Cart)=    0.0001506234 RMS(Int)=    0.0001506242
+done
+Storing new coordinates                 .... done
+The predicted energy change is          ....    -0.000000073
+Previously predicted energy change      ....    -0.000025524
+Actually observed energy change         ....    -0.000026917
+Ratio of predicted to observed change   ....     1.054543290
+New trust radius                        ....     0.700000000
+
+                                .--------------------.
+          ----------------------|Geometry convergence|-------------------------
+          Item                value                   Tolerance       Converged
+          ---------------------------------------------------------------------
+          Energy change      -0.0000269166            0.0000010000      NO
+          RMS gradient        0.0000539929            0.0000300000      NO
+          MAX gradient        0.0000939448            0.0001000000      YES
+          RMS step            0.0001506242            0.0006000000      YES
+          MAX step            0.0002625433            0.0010000000      YES
+          -------------------------------------------------------------------------
+          ........................................................
+          Max(Bonds)      0.0001      Max(Angles)    0.00
+          Max(Dihed)        0.00      Max(Improp)    0.00
+          ---------------------------------------------------------------------
+
+       The step convergence is overachieved with 
+       reasonable convergence on the gradient
+       Convergence will therefore be signaled now
+
+
+                    ***********************HURRAY********************
+                    ***        THE OPTIMIZATION HAS CONVERGED     ***
+                    *************************************************
+
+
+    ---------------------------------------------------------------------------
+                         Redundant Internal Coordinates
+
+                          --- Optimized Parameters ---  
+                            (Angstroem and degrees)
+
+        Definition                    OldVal   dE/dq     Step     FinalVal
+    ----------------------------------------------------------------------------
+     1. B(B   1,B   0)                1.5192  0.000094 -0.0001    1.5191   
+     2. B(B   2,B   1)                1.5192  0.000094 -0.0001    1.5191   
+     3. B(B   3,B   2)                1.5192  0.000093 -0.0001    1.5191   
+     4. B(B   4,B   3)                1.5192  0.000093 -0.0001    1.5191   
+     5. B(B   5,B   4)                1.5192  0.000093 -0.0001    1.5191   
+     6. B(B   5,B   0)                1.5192  0.000094 -0.0001    1.5191   
+     7. A(B   1,B   0,B   5)          120.00 -0.000000    0.00    120.00   
+     8. A(B   0,B   1,B   2)          120.00 -0.000000    0.00    120.00   
+     9. A(B   1,B   2,B   3)          120.00 -0.000000    0.00    120.00   
+    10. A(B   2,B   3,B   4)          120.00  0.000000   -0.00    120.00   
+    11. A(B   3,B   4,B   5)          120.00  0.000000   -0.00    120.00   
+    12. A(B   0,B   5,B   4)          120.00  0.000000   -0.00    120.00   
+    13. D(B   2,B   1,B   0,B   5)     -0.00 -0.000000    0.00      0.00   
+    14. D(B   3,B   2,B   1,B   0)     -0.00 -0.000000    0.00      0.00   
+    15. D(B   4,B   3,B   2,B   1)      0.00  0.000000   -0.00     -0.00   
+    16. D(B   5,B   4,B   3,B   2)     -0.00 -0.000000    0.00      0.00   
+    17. D(B   0,B   5,B   4,B   3)     -0.00 -0.000000    0.00      0.00   
+    18. D(B   4,B   5,B   0,B   1)      0.00  0.000000   -0.00     -0.00   
+    ----------------------------------------------------------------------------
+
+Geometry step timings:
+Preparation and reading OPT file:      0.000 s ( 1.473 %)
+Internal coordinates            :      0.000 s ( 1.105 %)
+B/P matrices and projection     :      0.000 s ( 6.480 %)
+Hessian update/contruction      :      0.000 s (15.979 %)
+Making the step                 :      0.000 s ( 4.455 %)
+Converting the step to Cartesian:      0.000 s ( 1.215 %)
+Storing new data                :      0.000 s ( 1.804 %)
+Checking convergence            :      0.000 s ( 3.130 %)
+Final printing                  :      0.002 s (64.323 %)
+Total time                      :      0.003 s
+                 *******************************************************
+                 *** FINAL ENERGY EVALUATION AT THE STATIONARY POINT ***
+                 ***               (AFTER    6 CYCLES)               ***
+                 *******************************************************
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  B     1.519053    0.000000    0.000000
+  B     0.759527    1.315538    0.000000
+  B    -0.759526    1.315539   -0.000000
+  B    -1.519054    0.000000    0.000000
+  B    -0.759527   -1.315539    0.000000
+  B     0.759527   -1.315538   -0.000000
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB    ZA    FRAG    MASS        X           Y           Z
+   0 B   5.0000    0    10.810    2.870595    0.000001    0.000000
+   1 B   5.0000    0    10.810    1.435298    2.486007    0.000000
+   2 B   5.0000    0    10.810   -1.435296    2.486008   -0.000000
+   3 B   5.0000    0    10.810   -2.870596    0.000001    0.000000
+   4 B   5.0000    0    10.810   -1.435298   -2.486009    0.000000
+   5 B   5.0000    0    10.810    1.435299   -2.486007   -0.000000
+
+      -----------------------------------------------------------      
+     |                   =====================                   |     
+     |                           x T B                           |     
+     |                   =====================                   |     
+     |                         S. Grimme                         |     
+     |          Mulliken Center for Theoretical Chemistry        |     
+     |                    University of Bonn                     |     
+      -----------------------------------------------------------      
+
+   * xtb version 6.6.1 (unknown) compiled by 'builduser@buildhost' on 2023-08-07
+
+   xtb is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Lesser General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+   
+   xtb is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU Lesser General Public License for more details.
+   
+   Cite this work as:
+   * C. Bannwarth, E. Caldeweyher, S. Ehlert, A. Hansen, P. Pracht,
+     J. Seibert, S. Spicher, S. Grimme, WIREs Comput. Mol. Sci., 2020, 11,
+     e01493. DOI: 10.1002/wcms.1493
+   
+   for GFN2-xTB:
+   * C. Bannwarth, S. Ehlert and S. Grimme., J. Chem. Theory Comput., 2019,
+     15, 1652-1671. DOI: 10.1021/acs.jctc.8b01176
+   for GFN1-xTB:
+   * S. Grimme, C. Bannwarth, P. Shushkov, J. Chem. Theory Comput., 2017,
+     13, 1989-2009. DOI: 10.1021/acs.jctc.7b00118
+   for GFN0-xTB:
+   * P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme, ChemRxiv, 2019, preprint.
+     DOI: 10.26434/chemrxiv.8326202.v1
+   for GFN-FF:
+   * S. Spicher and S. Grimme, Angew. Chem. Int. Ed., 2020, 59, 15665-15673.
+     DOI: 10.1002/anie.202004239
+   
+   for ALPB and GBSA implicit solvation:
+   * S. Ehlert, M. Stahn, S. Spicher, S. Grimme, J. Chem. Theory Comput.,
+     2021, 17, 4250-4261. DOI: 10.1021/acs.jctc.1c00471
+   
+   for DFT-D4:
+   * E. Caldeweyher, C. Bannwarth and S. Grimme, J. Chem. Phys., 2017,
+     147, 034112. DOI: 10.1063/1.4993215
+   * E. Caldeweyher, S. Ehlert, A. Hansen, H. Neugebauer, S. Spicher,
+     C. Bannwarth and S. Grimme, J. Chem. Phys., 2019, 150, 154122.
+     DOI: 10.1063/1.5090222
+   * E. Caldeweyher, J.-M. Mewes, S. Ehlert and S. Grimme, Phys. Chem. Chem. Phys.
+     2020, 22, 8499-8512. DOI: 10.1039/D0CP00502A
+   
+   for sTDA-xTB:
+   * S. Grimme and C. Bannwarth, J. Chem. Phys., 2016, 145, 054103.
+     DOI: 10.1063/1.4959605
+   
+   in the mass-spec context:
+   * V. Asgeirsson, C. Bauer and S. Grimme, Chem. Sci., 2017, 8, 4879.
+     DOI: 10.1039/c7sc00601b
+   * J. Koopman and S. Grimme, ACS Omega 2019, 4, 12, 15120-15133.
+     DOI: 10.1021/acsomega.9b02011
+   
+   for metadynamics refer to:
+   * S. Grimme, J. Chem. Theory Comput., 2019, 155, 2847-2862
+     DOI: 10.1021/acs.jctc.9b00143
+   
+   for SPH calculations refer to:
+   * S. Spicher and S. Grimme, J. Chem. Theory Comput., 2021, 17, 1701-1714
+     DOI: 10.1021/acs.jctc.0c01306
+   
+   with help from (in alphabetical order)
+   P. Atkinson, C. Bannwarth, F. Bohle, G. Brandenburg, E. Caldeweyher
+   M. Checinski, S. Dohm, S. Ehlert, S. Ehrlich, I. Gerasimov, C. Hölzer
+   A. Katbashev, J. Koopman, C. Lavigne, S. Lehtola, F. März, M. Müller,
+   F. Musil, H. Neugebauer, J. Pisarek, C. Plett, P. Pracht, F. Pultar,
+   J. Seibert, P. Shushkov, S. Spicher, M. Stahn, M. Steiner, T. Strunk,
+   J. Stückrath, T. Rose, and J. Unsleber
+   
+ * started run on 2026/04/19 at 21:40:50.083     
+
+           -------------------------------------------------
+          |                Calculation Setup                |
+           -------------------------------------------------
+
+          program call               : /usr/bin/xtb ring6_d1.70_m1_XTB.xyz --grad -c 0 -u 0 -P 1 --namespace ring6_d1.70_m1 --input ring6_d1.70_m1_XTB.input.tmp --acc 0.200000
+          calculation namespace      : ring6_d1.70_m1
+          coordinate file            : ring6_d1.70_m1_XTB.xyz
+          omp threads                :                     1
+
+   ID    Z sym.   atoms
+    1    5 B      1-6
+
+           -------------------------------------------------
+          |                 G F N 2 - x T B                 |
+           -------------------------------------------------
+
+        Reference                      10.1021/acs.jctc.8b01176
+      * Hamiltonian:
+        H0-scaling (s, p, d)           1.850000    2.230000    2.230000
+        zeta-weighting                 0.500000
+      * Dispersion:
+        s8                             2.700000
+        a1                             0.520000
+        a2                             5.000000
+        s9                             5.000000
+      * Repulsion:
+        kExp                           1.500000    1.000000
+        rExp                           1.000000
+      * Coulomb:
+        alpha                          2.000000
+        third order                    shell-resolved
+        anisotropic                    true
+        a3                             3.000000
+        a5                             4.000000
+        cn-shift                       1.200000
+        cn-exp                         4.000000
+        max-rad                        5.000000
+
+q/qsh data taken from xtbrestart
+CAMM data taken from xtbrestart
+
+          ...................................................
+          :                      SETUP                      :
+          :.................................................:
+          :  # basis functions                  24          :
+          :  # atomic orbitals                  24          :
+          :  # shells                           12          :
+          :  # electrons                        18          :
+          :  max. iterations                   250          :
+          :  Hamiltonian                  GFN2-xTB          :
+          :  restarted?                       true          :
+          :  GBSA solvation                  false          :
+          :  PC potential                    false          :
+          :  electronic temp.          300.0000000     K    :
+          :  accuracy                    0.2000000          :
+          :  -> integral cutoff          0.3198970E+02      :
+          :  -> integral neglect         0.2000000E-08      :
+          :  -> SCF convergence          0.2000000E-06 Eh   :
+          :  -> wf. convergence          0.2000000E-04 e    :
+          :  Broyden damping             0.4000000          :
+          ...................................................
+
+ iter      E             dE          RMSdq      gap      omega  full diag
+   1     -7.1546326 -0.715463E+01  0.219E-03    0.00       0.0  T
+   2     -7.1546326  0.703793E-11  0.135E-03    0.00      30.3  T
+   3     -7.1546326  0.257335E-07  0.338E-03    0.00      12.1  T
+   4     -7.1546326 -0.253063E-07  0.195E-04    0.00     208.9  T
+   5     -7.1546326 -0.409786E-09  0.889E-05    0.00     459.4  T
+
+   *** convergence criteria satisfied after 5 iterations ***
+
+         #    Occupation            Energy/Eh            Energy/eV
+      -------------------------------------------------------------
+         1        2.0000           -0.4104914             -11.1700
+       ...           ...                  ...                  ...
+         3        2.0000           -0.3761068             -10.2344
+         4        2.0000           -0.3306059              -8.9962
+         5        2.0000           -0.3306059              -8.9962
+         6        2.0000           -0.2974765              -8.0947
+         7        2.0000           -0.2935943              -7.9891
+         8        2.0000           -0.2726044              -7.4179
+         9        1.0000           -0.2360641              -6.4236 (HOMO)
+        10        1.0000           -0.2360640              -6.4236 (LUMO)
+        11                         -0.2036850              -5.5426
+        12                         -0.2036850              -5.5425
+        13                         -0.1336654              -3.6372
+        14                         -0.0997930              -2.7155
+       ...                                ...                  ...
+        24                          1.2962771              35.2735
+      -------------------------------------------------------------
+                  HL-Gap            0.0000000 Eh            0.0000 eV
+             Fermi-level           -0.2360641 Eh           -6.4236 eV
+
+ SCC (total)                   0 d,  0 h,  0 min,  0.004 sec
+ SCC setup                      ...        0 min,  0.000 sec (  3.053%)
+ Dispersion                     ...        0 min,  0.000 sec (  0.864%)
+ classical contributions        ...        0 min,  0.000 sec (  0.655%)
+ integral evaluation            ...        0 min,  0.001 sec ( 18.167%)
+ iterations                     ...        0 min,  0.002 sec ( 42.125%)
+ molecular gradient             ...        0 min,  0.001 sec ( 31.675%)
+ printout                       ...        0 min,  0.000 sec (  2.983%)
+
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         ::                     SUMMARY                     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+         :: total energy              -7.019090473319 Eh    ::
+         :: gradient norm              0.000002823489 Eh/a0 ::
+         :: HOMO-LUMO gap              0.000000708593 eV    ::
+         ::.................................................::
+         :: SCC energy                -7.154632590555 Eh    ::
+         :: -> isotropic ES            0.047083903067 Eh    ::
+         :: -> anisotropic ES          0.003246964051 Eh    ::
+         :: -> anisotropic XC         -0.021645814202 Eh    ::
+         :: -> dispersion             -0.005131013991 Eh    ::
+         :: repulsion energy           0.135541842316 Eh    ::
+         :: add. restraining           0.000000000000 Eh    ::
+         :: total charge               0.000000000000 e     ::
+         :::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Property printout bound to 'properties.out'
+
+           -------------------------------------------------
+          | TOTAL ENERGY               -7.019090473319 Eh   |
+          | GRADIENT NORM               0.000002823489 Eh/α |
+          | HOMO-LUMO GAP               0.000000708593 eV   |
+           -------------------------------------------------
+
+------------------------------------------------------------------------
+ * finished run on 2026/04/19 at 21:40:50.100     
+------------------------------------------------------------------------
+ total:
+ * wall-time:     0 d,  0 h,  0 min,  0.017 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.017 sec
+ * ratio c/w:     0.996 speedup
+ SCF:
+ * wall-time:     0 d,  0 h,  0 min,  0.005 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.005 sec
+ * ratio c/w:     1.000 speedup
+
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY        -7.019090473320
+-------------------------   --------------------
+
+
+-------------
+DIPOLE MOMENT
+-------------
+                                X             Y             Z
+Total Dipole Moment    :     -0.00000      -0.00000       0.00000
+                        -----------------------------------------
+Magnitude (a.u.)       :      0.00000
+Magnitude (Debye)      :      0.00000
+
+                                *** OPTIMIZATION RUN DONE ***
+
+
+--------------------------------
+SUGGESTED CITATIONS FOR THIS RUN
+--------------------------------
+
+Below you find a list of papers that are relevant to this ORCA run
+We neither can nor want to force you to cite these papers, but we appreciate if you do
+You receive ORCA, which is the product of decades of hard work by many enthusiastic individuals, for free
+The only thing we kindly ask in return is that you cite our papers,
+We deeply appreciate it, if you show your appreciation for ORCA by not just citing the generic ORCA reference.
+
+Please note that relegating all ORCA citations to the supporting information does *not* help us.
+SI sections are not indexed - citations you put there will not count into any citation statistics
+But we need these citations in order to attract the funding resources that allow us to do what we are doing
+
+Therefore, if you are a happy ORCA user, please consider citing a few of the papers listed below in the main body of your paper
+
+In addition to the list printed below, the program has created the file ring6_d1.70_m1.bibtex that contains the list in bibtex format
+You can import this file easily into all common literature databanks and citation aid programs
+
+It goes without saying that in many instances, there are alternative algorithms to achieve similar
+results as the ones you have gotten from ORCA. It is, of course, also the case that in some instances
+ORCA just re-implements algorithms worked out by others. We are fully aware of that and we are also
+fully appreciative of our colleagues work. Hence this citation list should not be read as indicating
+that the listed papers, which are focused on our own work, are the only ones worth citing. It simply
+meant to make it easier for users to cite ORCA specific papers. It is not a substitute for doing your
+own literature research and citing the relevant literature in a scientifically appropriate manner.
+
+List of essential papers. We consider these as the minimum necessary citations
+
+  1. Bannwarth, C.; Ehlert, S.; Grimme, S.
+     GFN2-xTB—An Accurate and Broadly Parametrized Self-Consistent Tight-Binding Quantum Chemical Method with Multipole Electrostatics and Density-Dependent Dispersion Contributions
+     J. Chem. Theory Comput. 2019 15(3), 1652-1671
+     doi.org/10.1021/acs.jctc.8b01176
+  2. Neese, F.
+     Software update: the ORCA program system, version 6.0
+     WIRES Comput. Molec. Sci. 2025 15(1), e70019
+     doi.org/10.1002/wcms.70019
+
+List of papers to cite with high priority. The work reported in these papers was absolutely
+necessary for this run to complete.
+Our perspective: the developers of density functionals and basis sets usually get cited in chemistry papers
+Good! But without the algorithms to do something with them, the functionals or basis sets would not do anything.
+Hence, in our opinion, the algorithm design and method developments papers are equally worthy of getting cited
+
+  1. Bannwarth, C.; Caldeweyher, E.; Ehlert, S.; Hansen, A.; Pracht, P.; Seibert, J.; Spicher, S.; Grimme, S.
+     Extended tight-binding quantum chemistry methods
+     WIRES Comput. Molec. Sci. 2020 11(2), e1493
+     doi.org/10.1002/wcms.1493
+
+List of suggested additional citations. These are papers that are important in the 'surrounding' of 
+of this run, or papers that preceded the highly important papers. If you like your results we are grateful for a citation.
+
+  1. Neese, F.
+     The ORCA program system
+     WIRES Comput. Molec. Sci. 2012 2(1), 73-78
+     doi.org/10.1002/wcms.81
+  2. Neese, F.
+     Software update: the ORCA program system, version 4.0
+     WIRES Comput. Molec. Sci. 2018 8(1), 1-6
+     doi.org/10.1002/wcms.1327
+  3. Neese, F.; Wennmohs, F.; Becker, U.; Riplinger, C.
+     The ORCA quantum chemistry program package
+     J. Chem. Phys. 2020 152(22), 224108
+     doi.org/10.1063/5.0004608
+  4. Neese, F.
+     Software update: The ORCA program system—Version 5.0
+     WIRES Comput. Molec. Sci. 2022 12(1), e1606
+     doi.org/10.1002/wcms.1606
+
+List of optional additional citations
+
+  1. Neese, F.
+     Approximate second-order SCF convergence for spin unrestricted wavefunctions
+     Chem. Phys. Lett. 2000 325(1-3), 93-98
+     doi.org/10.1016/s0009-2614(00)00662-x
+
+Timings for individual modules:
+
+Sum of individual times          ...        0.263 sec (=   0.004 min)
+Geometry relaxation              ...        0.024 sec (=   0.000 min)   8.9 %
+XTB module                       ...        0.240 sec (=   0.004 min)  91.1 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 0 hours 0 minutes 0 seconds 446 msec

@@ -1,0 +1,4 @@
+base,multiplicity,dft_energy_Eh,dft_energy_rel_kJmol,min_freq_cm-1,n_imag_strict,status
+random_d1.50_002,1,-148.717725195393,0.0,174.94,0,OK_NO_IMAG
+random_d1.70_001,1,-148.717687666451,0.09853222292804963,173.77,0,OK_NO_IMAG
+random_d1.40_001,1,-148.71740114074,0.8508053682906335,203.94,0,OK_NO_IMAG

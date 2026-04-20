@@ -1,0 +1,14 @@
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG
+ERROR STOP 
+
+Error termination. Backtrace:
+#0  0xcc049623e59 in ???
+#1  0xcc049624a71 in ???
+#2  0x608b6a83e5df in ???
+#3  0x608b6a977ed9 in ???
+#4  0x608b6a7fb2d6 in ???
+#5  0xcc04922a1c9 in ???
+#6  0xcc04922a28a in __libc_start_main
+#7  0x608b6a7fb504 in ???
+#8  0xffffffffffffffff in ???
+abnormal termination of xtb
