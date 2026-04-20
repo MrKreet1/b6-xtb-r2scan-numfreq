@@ -57,6 +57,13 @@ EH_TO_KJMOL = 2625.49962
 # the frequency as numerical noise rather than a true imaginary mode.
 SMALL_IMAG_THRESHOLD = 20.0
 
+STATUS_LABELS_RU = {
+    "OK_NO_IMAG": "устойчивый минимум",
+    "TINY_NEG_ONLY": "малые отрицательные частоты",
+    "REJECT_IMAG": "есть мнимые частоты",
+    "NO_FREQ": "нет данных по частотам",
+}
+
 # ------------------------------ helper functions -----------------------------
 
 def ensure_directory(path: Path) -> None:
@@ -217,6 +224,15 @@ def parse_min_frequency(out_path: Path) -> tuple[float | None, int]:
     return (min_freq, n_imag_strict)
 
 
+def write_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
+    """Write CSV with UTF-8 encoding."""
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+
+
 # ----------------------------- pipeline commands -----------------------------
 
 def make_starts(root: Path) -> None:
@@ -302,11 +318,25 @@ def rank_xtb(root: Path) -> None:
             "out_file": str(out_file.relative_to(root)),
         })
     # write all results
-    with open(results_dir / "xtb_ranked_all.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["base", "multiplicity", "energy_Eh", "out_file"])
-        writer.writeheader()
-        for row in sorted(records, key=lambda r: r["energy_Eh"]):
-            writer.writerow(row)
+    ranked_rows = sorted(records, key=lambda r: r["energy_Eh"])
+    write_csv(
+        results_dir / "xtb_ranked_all.csv",
+        ["base", "multiplicity", "energy_Eh", "out_file"],
+        ranked_rows,
+    )
+    write_csv(
+        results_dir / "xtb_ranked_all_ru.csv",
+        ["структура", "мультиплетность", "энергия_Eh", "выходной_файл"],
+        [
+            {
+                "структура": row["base"],
+                "мультиплетность": row["multiplicity"],
+                "энергия_Eh": row["energy_Eh"],
+                "выходной_файл": row["out_file"],
+            }
+            for row in ranked_rows
+        ],
+    )
     # group by base and pick best multiplicity (lowest energy)
     best_by_base = {}
     for rec in records:
@@ -316,11 +346,24 @@ def rank_xtb(root: Path) -> None:
     # sort by energy and select top N
     top_candidates = sorted(best_by_base.values(), key=lambda r: r["energy_Eh"])[:TOP_N_FOR_DFT]
     # write candidates
-    with open(results_dir / "xtb_top_for_dft.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["base", "multiplicity", "energy_Eh", "out_file"])
-        writer.writeheader()
-        for row in top_candidates:
-            writer.writerow(row)
+    write_csv(
+        results_dir / "xtb_top_for_dft.csv",
+        ["base", "multiplicity", "energy_Eh", "out_file"],
+        top_candidates,
+    )
+    write_csv(
+        results_dir / "xtb_top_for_dft_ru.csv",
+        ["структура", "мультиплетность", "энергия_Eh", "выходной_файл"],
+        [
+            {
+                "структура": row["base"],
+                "мультиплетность": row["multiplicity"],
+                "энергия_Eh": row["energy_Eh"],
+                "выходной_файл": row["out_file"],
+            }
+            for row in top_candidates
+        ],
+    )
     print(f"Отобрано кандидатов для DFT: {len(top_candidates)} (из {len(best_by_base)})")
 
 
@@ -477,22 +520,66 @@ def final_report(root: Path) -> None:
             "n_imag_strict": n_imag,
             "status": status,
         })
-    with open(results_dir / "final_numfreq_report.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            "base", "multiplicity", "dft_energy_Eh", "dft_energy_rel_kJmol", "min_freq_cm-1", "n_imag_strict", "status"
-        ])
-        writer.writeheader()
-        for row in report_rows:
-            writer.writerow(row)
+    write_csv(
+        results_dir / "final_numfreq_report.csv",
+        ["base", "multiplicity", "dft_energy_Eh", "dft_energy_rel_kJmol", "min_freq_cm-1", "n_imag_strict", "status"],
+        report_rows,
+    )
+    write_csv(
+        results_dir / "final_numfreq_report_ru.csv",
+        [
+            "структура",
+            "мультиплетность",
+            "энергия_DFT_Eh",
+            "относительная_энергия_кДж_моль",
+            "минимальная_частота_см-1",
+            "число_мнимых_частот",
+            "статус",
+        ],
+        [
+            {
+                "структура": row["base"],
+                "мультиплетность": row["multiplicity"],
+                "энергия_DFT_Eh": row["dft_energy_Eh"],
+                "относительная_энергия_кДж_моль": row["dft_energy_rel_kJmol"],
+                "минимальная_частота_см-1": row["min_freq_cm-1"],
+                "число_мнимых_частот": row["n_imag_strict"],
+                "статус": STATUS_LABELS_RU.get(row["status"], row["status"]),
+            }
+            for row in report_rows
+        ],
+    )
     # filter good structures
     good_rows = [r for r in report_rows if r["status"] == "OK_NO_IMAG"]
-    with open(results_dir / "final_good_no_imag.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            "base", "multiplicity", "dft_energy_Eh", "dft_energy_rel_kJmol", "min_freq_cm-1", "n_imag_strict", "status"
-        ])
-        writer.writeheader()
-        for row in good_rows:
-            writer.writerow(row)
+    write_csv(
+        results_dir / "final_good_no_imag.csv",
+        ["base", "multiplicity", "dft_energy_Eh", "dft_energy_rel_kJmol", "min_freq_cm-1", "n_imag_strict", "status"],
+        good_rows,
+    )
+    write_csv(
+        results_dir / "final_good_no_imag_ru.csv",
+        [
+            "структура",
+            "мультиплетность",
+            "энергия_DFT_Eh",
+            "относительная_энергия_кДж_моль",
+            "минимальная_частота_см-1",
+            "число_мнимых_частот",
+            "статус",
+        ],
+        [
+            {
+                "структура": row["base"],
+                "мультиплетность": row["multiplicity"],
+                "энергия_DFT_Eh": row["dft_energy_Eh"],
+                "относительная_энергия_кДж_моль": row["dft_energy_rel_kJmol"],
+                "минимальная_частота_см-1": row["min_freq_cm-1"],
+                "число_мнимых_частот": row["n_imag_strict"],
+                "статус": STATUS_LABELS_RU.get(row["status"], row["status"]),
+            }
+            for row in good_rows
+        ],
+    )
     # produce summary
     summary_lines = []
     summary_lines.append("Финальный отчёт по расчётам B6\n")
@@ -501,14 +588,16 @@ def final_report(root: Path) -> None:
     if good_rows:
         best = min(good_rows, key=lambda r: r["dft_energy_Eh"])
         summary_lines.append("\nНаиболее стабильная структура среди полученных:\n")
-        summary_lines.append(f"  Base: {best['base']}\n")
+        summary_lines.append(f"  Структура: {best['base']}\n")
         summary_lines.append(f"  Спиновая мультиплетность: {best['multiplicity']}\n")
         summary_lines.append(f"  Энергия (Eh): {best['dft_energy_Eh']:.6f}\n")
         summary_lines.append(f"  Энергия относительно минимума (кДж/моль): {best['dft_energy_rel_kJmol']:.2f}\n")
         summary_lines.append(f"  Минимальная колебательная частота (см⁻¹): {best['min_freq_cm-1']:.2f}\n")
     else:
         summary_lines.append("\nНе найдено структур без мнимых частот.\n")
-    (results_dir / "final_summary.txt").write_text("".join(summary_lines), encoding="utf-8")
+    summary_text = "".join(summary_lines)
+    (results_dir / "final_summary.txt").write_text(summary_text, encoding="utf-8")
+    (results_dir / "final_summary_ru.txt").write_text(summary_text, encoding="utf-8")
     print("Финальный отчёт создан. См. results/final_summary.txt")
 
 
