@@ -1,114 +1,142 @@
-# B6 ORCA 6.1 Pipeline
+# Квантово-химическое моделирование кластера B₆ в ORCA 6.1
 
-This repository contains a simple pipeline for performing multi‑start
-geometry optimisation and vibrational frequency analysis of the boron
-cluster B₆ using the ORCA 6.1 program. The workflow is inspired by
-the B₁₂ campaign and is suitable for moderately sized VPS machines
-(8 cores / 24 GB RAM). It automates the generation of starting
-structures, xTB screening, r2SCAN‑3c optimisation, numerical
-frequencies and result ranking.
+Репозиторий содержит воспроизводимый вычислительный проект по исследованию кластера из шести атомов бора (B₆) методами `GFN2-xTB`, `r2SCAN-3c` и `NumFreq` в программном пакете ORCA 6.1. Материалы оформлены в академическом стиле и предназначены для размещения на GitHub как исследовательский репозиторий с готовыми результатами, отчётом и графической интерпретацией.
 
-## Workflow
+## Аннотация
 
-1. **Generate starting geometries** (`make-starts`)
+Цель работы состояла в определении наиболее устойчивой геометрии нейтрального кластера B₆, подтверждении устойчивости найденных структур частотным анализом и сравнении энергий нескольких низкоэнергетических конфигураций. Для решения задачи использован многостадийный протокол: генерация стартовых геометрий, предварительный скрининг методом `GFN2-xTB`, уточнение трёх лучших кандидатов на уровне `r2SCAN-3c` и последующий расчёт колебательных частот методом `NumFreq`.
 
-   Generates a set of .xyz files in `starts/` for different motifs and
-   B–B distances. Motifs include a regular hexagon, a zigzag chain and
-   several random configurations at each distance (1.4–1.8 Å). You
-   can tune the distances and the number of random structures by
-   editing constants at the top of `pipeline.py`.
+В результате установлено, что наиболее устойчивой в исследованном наборе является структура `random_d1.50_002` с мультиплетностью 1 и энергией `-148.717725 Eh`. Для трёх финальных структур не обнаружено мнимых частот, что подтверждает их принадлежность к истинным минимумам на поверхности потенциальной энергии.
 
-2. **Create xTB inputs** (`make-xtb-inputs`)
+## Ключевые результаты
 
-   Reads all `.xyz` files and writes ORCA input files in
-   `jobs/01_xtb/mult_1/` and `mult_3/` for singlet and triplet
-   multiplicities. Adjust the number of cores and memory per core in
-   `settings.json`.
+| Структура | Мультиплетность | Энергия (Eh) | ΔE (кДж/моль) | νmin (см⁻¹) | Статус |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `random_d1.50_002` | 1 | -148.717725 | 0.00 | 174.94 | устойчивый минимум |
+| `random_d1.70_001` | 1 | -148.717688 | 0.10 | 173.77 | устойчивый минимум |
+| `random_d1.40_001` | 1 | -148.717401 | 0.85 | 203.94 | устойчивый минимум |
 
-3. **Run xTB screening**
+Краткий вывод: в исследованной области поверхности потенциальной энергии B₆ обнаружено несколько близких по энергии локальных минимумов, причём все низкоэнергетические структуры происходят из случайных стартовых конфигураций, а не из регулярных кольцевых или цепных приближений.
 
-   Use `run_jobs.sh` to launch all xTB tasks. For example, to run up to
-   8 jobs in parallel and log the output:
+## Основные материалы репозитория
 
-   ```sh
-   ./run_jobs.sh jobs/01_xtb 8 xtb_master.log
-   ```
+- [Научный отчёт](results/Отчет_B6.md)
+- [Итоговая сводка](results/Итоговая_сводка_B6.txt)
+- [Итоговые энергии и частоты](results/Итоговые_энергии_и_частоты_B6.csv)
+- [Устойчивые структуры без мнимых частот](results/Устойчивые_структуры_B6.csv)
+- [Кандидаты xTB для DFT](results/Кандидаты_xtb_для_DFT_B6.csv)
+- [Полное ранжирование xTB](results/Полное_ранжирование_xtb_B6.csv)
 
-4. **Rank xTB results** (`rank-xtb`)
+## Иллюстрации
 
-   Parses all xTB `.out` files and selects the top few unique
-   structures (lowest energies) to carry forward. The ranking is
-   written to `results/xtb_ranked_all.csv`, and the selected
-   candidates are listed in `results/xtb_top_for_dft.csv`.
+### Воронка отбора структур
 
-5. **Create r2SCAN‑3c inputs** (`make-dft-inputs`)
+![Воронка отбора структур B₆](results/figures/Воронка_отбора_B6.png)
 
-   Builds DFT input files in `jobs/02_r2scan/` for each candidate. The
-   geometry is taken from the original `.xyz` file; the r2SCAN
-   optimisation will re‑optimise it from scratch.
+### Относительные энергии финальных структур
 
-6. **Run DFT optimisations**
+![Финальные энергии B₆](results/figures/Финальные_энергии_B6.png)
 
-   Run the DFT tasks one at a time (recommended) using all available
-   cores per job:
+### Минимальные колебательные частоты
 
-   ```sh
-   ./run_jobs.sh jobs/02_r2scan 1 dft_master.log
-   ```
+![Минимальные частоты B₆](results/figures/Минимальные_частоты_B6.png)
 
-7. **Create NumFreq inputs** (`make-numfreq-inputs`)
+### Три наиболее низкоэнергетические геометрии
 
-   Once the DFT jobs finish, generates input files for numerical
-   frequency calculations in `jobs/03_numfreq/` for each successful
-   optimisation.
+![Три лучшие геометрии B₆](results/figures/Три_лучшие_геометрии_B6.png)
 
-8. **Run NumFreq**
+## Методика расчётов
 
-   ```sh
-   ./run_jobs.sh jobs/03_numfreq 1 freq_master.log
-   ```
+### 1. Генерация стартовых структур
 
-9. **Final report** (`final-report`)
+Использованы три класса начальных геометрий:
 
-   Compiles energies and vibrational data into
-   `results/final_numfreq_report.csv`, filters out any structures with
-   imaginary frequencies and writes the remaining ones to
-   `results/final_good_no_imag.csv`. A short textual summary is
-   provided in `results/final_summary.txt`.
+- кольцевые структуры `ring6`
+- цепные структуры `zigzag_chain6`
+- случайные структуры `random`
 
-## Quickstart
+Для каждого типа варьировались начальные расстояния B-B в диапазоне `1.4-1.8 Å`. Всего сформировано `25` стартовых конфигураций.
 
-1. Edit `settings.json` and set the `orca_path` to your ORCA 6.1
-   binary. Adjust `xtb_nprocs`, `dft_nprocs` and `maxcore_mb` to match
-   your VPS capabilities.
-2. In a terminal, run the following commands:
+### 2. Предварительный скрининг
 
-   ```sh
-   cd orca_b6_vps_pack
-   python3 pipeline.py make-starts
-   python3 pipeline.py make-xtb-inputs
-   ./run_jobs.sh jobs/01_xtb 8 xtb_master.log
-   python3 pipeline.py rank-xtb
-   python3 pipeline.py make-dft-inputs
-   ./run_jobs.sh jobs/02_r2scan 1 dft_master.log
-   python3 pipeline.py make-numfreq-inputs
-   ./run_jobs.sh jobs/03_numfreq 1 freq_master.log
-   python3 pipeline.py final-report
-   ```
+Для каждой стартовой структуры были проведены xTB-оптимизации для мультиплетностей `1` и `3`, что дало `50` расчётных задач. Для дальнейшего ранжирования использовано `47` результатов, после чего были выделены `25` уникальных конфигураций и выбраны `3` лучших кандидата для DFT-уточнения.
 
-The final results will be in the `results/` folder. For an
-interactive session, consider using `tmux` to detach from long‑running
-jobs.
+### 3. DFT-оптимизация
 
-## Notes
+Три лучших кандидата были повторно оптимизированы методом `r2SCAN-3c` в ORCA 6.1.
 
-* This pipeline does **not** guarantee the global minimum on the
-  potential energy surface of B₆; it samples a limited set of
-  starting geometries. You can expand the search by increasing the
-  number of random structures or adding new motifs.
-* The frequency analysis uses a simple parser that counts negative
-  modes whose magnitude exceeds a small threshold (20 cm⁻¹). You can
-  adjust this threshold in `pipeline.py`.
-* For reproducibility, random structures are generated with seeds
-  derived from the distance value. Changing distances or the number
-  of random structures will alter the set of seeds.
+### 4. Частотный анализ
+
+Для каждой финальной геометрии выполнен расчёт `NumFreq`. Критерием устойчивости служило условие `n_imag = 0`.
+
+## Вычислительные условия
+
+- программный пакет: `ORCA 6.1`
+- предварительный скрининг: `GFN2-xTB`
+- уточняющий метод: `r2SCAN-3c`
+- частотный анализ: `NumFreq`
+- вычислительная платформа: `VPS, 8 CPU, 24 ГБ ОЗУ`
+- настройки ORCA: `dft_nprocs = 8`, `xtb_nprocs = 1`, `maxcore_mb = 2000`
+
+## Воспроизводимость
+
+Репозиторий включает полный набор материалов для воспроизведения вычислительного эксперимента:
+
+- `starts/` — стартовые геометрии `.xyz`
+- `jobs/` — входные файлы ORCA и выходные данные расчётов
+- `results/` — итоговые таблицы, графики и отчёт
+- `pipeline.py` — автоматизация генерации входных файлов и сборки результатов
+- `make_report_assets.py` — генерация графиков и иллюстраций для отчёта
+- `run_jobs.sh` — пакетный запуск ORCA-задач
+
+Базовый воспроизводимый сценарий:
+
+```bash
+python pipeline.py make-starts
+python pipeline.py make-xtb-inputs
+./run_jobs.sh jobs/01_xtb 8 xtb_master.log
+python pipeline.py rank-xtb
+python pipeline.py make-dft-inputs
+./run_jobs.sh jobs/02_r2scan 1 dft_master.log
+python pipeline.py make-numfreq-inputs
+./run_jobs.sh jobs/03_numfreq 1 freq_master.log
+python pipeline.py final-report
+python make_report_assets.py
+```
+
+## Структура репозитория
+
+```text
+B6/
+├── starts/                     стартовые геометрии B₆
+├── jobs/                       входные и выходные файлы ORCA
+│   ├── 01_xtb/
+│   ├── 02_r2scan/
+│   └── 03_numfreq/
+├── results/                    отчёт, таблицы и графики
+│   └── figures/
+├── pipeline.py                 основной вычислительный пайплайн
+├── make_report_assets.py       генерация рисунков для отчёта
+├── run_jobs.sh                 запуск пакета расчётов
+├── settings.json               вычислительные параметры
+└── README.md                   описание проекта
+```
+
+## Научная интерпретация
+
+Полученные данные показывают, что кластер B₆ характеризуется наличием нескольких близких по энергии локальных минимумов. Это согласуется с общими представлениями о борных кластерах как о системах с выраженной электронно-дефицитной связью и высокой чувствительностью к начальному геометрическому приближению. Существенно, что низкоэнергетическая область поверхности потенциальной энергии в данном проекте была достигнута через случайные стартовые конфигурации, тогда как регулярные кольцевые и цепные мотивы не привели к глобально лучшему минимуму в исследованной выборке.
+
+## Ограничения
+
+- Работа не доказывает нахождение абсолютного глобального минимума для B₆.
+- Исследование охватывает ограниченный набор стартовых геометрий и мультиплетностей.
+- При расширении исследования целесообразно увеличить число случайных стартов и дополнить набор структур новыми топологическими мотивами.
+
+## Статус проекта
+
+Репозиторий подготовлен как академически оформленный комплект для:
+
+- публикации на GitHub
+- включения в выпускную квалификационную работу
+- воспроизведения вычислительного эксперимента
+- последующего расширения до более широкого исследования борных кластеров
